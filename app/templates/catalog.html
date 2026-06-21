@@ -1,0 +1,117 @@
+{% extends "base.html" %}
+{% block title %}Каталог — Хоз.Магазин{% endblock %}
+
+{% block content %}
+<div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-3">
+  <div>
+    <h1 class="section-title mb-1">Каталог</h1>
+    <div class="text-muted">Подбор по категориям, цене, рейтингу, наличию и сортировке.</div>
+  </div>
+  <div class="d-flex gap-2">
+    <a class="btn btn-outline-secondary" href="{{ url_for('ai.assistant', q=q or '') }}">Спросить ИИ</a>
+    <a class="btn btn-outline-secondary" href="{{ url_for('main.catalog') }}">Сбросить фильтры</a>
+  </div>
+</div>
+
+{% if categories %}
+  <div class="surface p-3 mb-3">
+    <div class="d-flex flex-wrap gap-2 align-items-center">
+      <span class="text-muted small me-2">Быстрые категории:</span>
+      <a class="category-chip {% if not category_slug %}active{% endif %}" href="{{ url_for('main.catalog', q=q, sort=sort, in_stock='1' if in_stock else None, price_from=price_from or None, price_to=price_to or None, rating_from=rating_from or None, per_page=per_page) }}">Все</a>
+      {% for c in categories %}
+        <a class="category-chip {% if category_slug == c.slug %}active{% endif %}" href="{{ url_for('main.catalog_category', slug=c.slug, q=q, sort=sort, in_stock='1' if in_stock else None, price_from=price_from or None, price_to=price_to or None, rating_from=rating_from or None, per_page=per_page) }}">{{ c.name }} <span>{{ category_counts.get(c.slug, 0) }}</span></a>
+      {% endfor %}
+    </div>
+  </div>
+{% endif %}
+
+<form class="surface p-3 mb-3" method="get" action="{{ url_for('main.catalog') }}">
+  <div class="row g-2 align-items-end">
+    <div class="col-lg-4">
+      <label class="form-label text-muted mb-1">Поиск</label>
+      <input class="form-control" type="text" name="q" placeholder="Название, описание, категория" value="{{ q or '' }}">
+    </div>
+
+    <div class="col-sm-6 col-lg-2">
+      <label class="form-label text-muted mb-1">Цена от</label>
+      <input class="form-control" type="number" step="0.01" name="price_from" placeholder="0" value="{{ price_from if price_from is not none else '' }}">
+    </div>
+
+    <div class="col-sm-6 col-lg-2">
+      <label class="form-label text-muted mb-1">Цена до</label>
+      <input class="form-control" type="number" step="0.01" name="price_to" placeholder="0" value="{{ price_to if price_to is not none else '' }}">
+    </div>
+
+    <div class="col-md-4 col-lg-2">
+      <label class="form-label text-muted mb-1">Категория</label>
+      <select class="form-select" name="category">
+        <option value="">Все категории</option>
+        {% for c in categories %}
+          <option value="{{ c.slug }}" {% if category_slug == c.slug %}selected{% endif %}>{{ c.name }}</option>
+        {% endfor %}
+      </select>
+    </div>
+
+    <div class="col-md-4 col-lg-2">
+      <label class="form-label text-muted mb-1">Сортировка</label>
+      <select class="form-select" name="sort">
+        {% for sort_key, sort_label in sort_options %}
+          <option value="{{ sort_key }}" {% if sort == sort_key %}selected{% endif %}>{{ sort_label }}</option>
+        {% endfor %}
+      </select>
+    </div>
+
+    <div class="col-md-4 col-lg-2">
+      <label class="form-label text-muted mb-1">Рейтинг от</label>
+      <select class="form-select" name="rating_from">
+        <option value="">Любой</option>
+        {% for value in [4,3,2,1] %}
+          <option value="{{ value }}" {% if rating_from|string == value|string %}selected{% endif %}>{{ value }}★ и выше</option>
+        {% endfor %}
+      </select>
+    </div>
+
+    <div class="col-md-4 col-lg-2">
+      <label class="form-label text-muted mb-1">На странице</label>
+      <select class="form-select" name="per_page">
+        {% for option in per_page_options %}
+          <option value="{{ option }}" {% if per_page == option %}selected{% endif %}>{{ option }}</option>
+        {% endfor %}
+      </select>
+    </div>
+
+    <div class="col-md-4 col-lg-2">
+      <div class="form-check mt-md-4 pt-md-2">
+        <input class="form-check-input" type="checkbox" value="1" name="in_stock" id="inStockOnly" {% if in_stock %}checked{% endif %}>
+        <label class="form-check-label" for="inStockOnly">Только в наличии</label>
+      </div>
+    </div>
+
+    <div class="col-lg-2 d-grid">
+      <button class="btn btn-primary" type="submit">Применить</button>
+    </div>
+  </div>
+</form>
+
+<div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-3">
+  <div class="text-muted">
+    Найдено товаров: <strong>{{ products.total }}</strong>
+    {% if active_category %}<span class="ms-2 badge text-bg-light">{{ active_category.name }}</span>{% endif %}
+  </div>
+  {% if products.pages > 1 %}
+    <div class="text-muted small">Страница {{ products.page }} из {{ products.pages }}</div>
+  {% endif %}
+</div>
+
+<div class="product-grid">
+  {% for product in products.items %}
+    {% include 'includes/_product_card.html' %}
+  {% else %}
+    <div class="surface p-4 text-muted">По вашему запросу ничего не найдено. Попробуйте убрать часть фильтров.</div>
+  {% endfor %}
+</div>
+
+{% with pagination=products %}
+  {% include 'includes/_pagination.html' %}
+{% endwith %}
+{% endblock %}

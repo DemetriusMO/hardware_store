@@ -1,0 +1,119 @@
+{% extends "base.html" %}
+{% block title %}Заказы — Админка{% endblock %}
+
+{% block content %}
+<h1 class="section-title mb-4">Заказы</h1>
+
+<div class="surface p-3 mb-3">
+  <form method="get" class="row g-2 align-items-end">
+    <div class="col-md-3">
+      <label class="form-label text-muted mb-1">Поиск</label>
+      <input type="text" name="q" class="form-control" value="{{ q or '' }}" placeholder="№ заказа, имя, телефон">
+    </div>
+
+    <div class="col-md-3">
+      <label class="form-label text-muted mb-1">Статус</label>
+      <select name="status" class="form-select">
+        <option value="" {% if not status %}selected{% endif %}>Все</option>
+        {% for status_key, status_label in order_status_choices %}
+          <option value="{{ status_key }}" {% if status == status_key %}selected{% endif %}>{{ status_label }}</option>
+        {% endfor %}
+      </select>
+    </div>
+
+    <div class="col-md-2">
+      <label class="form-label text-muted mb-1">Дата от</label>
+      <input type="date" name="date_from" class="form-control" value="{{ date_from or '' }}">
+    </div>
+
+    <div class="col-md-2">
+      <label class="form-label text-muted mb-1">Дата до</label>
+      <input type="date" name="date_to" class="form-control" value="{{ date_to or '' }}">
+    </div>
+
+    <div class="col-md-2 d-flex gap-2">
+      <button class="btn btn-primary w-100">Применить</button>
+      <a class="btn btn-outline-secondary" href="{{ url_for('admin.orders') }}">Сброс</a>
+    </div>
+  </form>
+</div>
+
+<div class="surface p-3">
+  <div class="d-flex justify-content-between align-items-center mb-3">
+    <div class="text-muted">Найдено заказов: {{ orders.total }}</div>
+    {% if orders.pages > 1 %}
+      <div class="text-muted small">Страница {{ orders.page }} из {{ orders.pages }}</div>
+    {% endif %}
+  </div>
+
+  <div class="table-responsive">
+    <table class="table align-middle">
+      <thead>
+        <tr>
+          <th>Номер</th>
+          <th>Дата</th>
+          <th>Клиент</th>
+          <th>Сумма</th>
+          <th>Статус</th>
+          <th>Товары</th>
+          <th class="text-end">Действия</th>
+        </tr>
+      </thead>
+
+      <tbody>
+      {% for o in orders.items %}
+        <tr>
+          <td class="fw-bold">
+            <div>{{ o.display_number }}</div>
+            <div class="small text-muted">ID: {{ o.id }}</div>
+          </td>
+          <td class="text-muted">{{ o.created_at.strftime('%d.%m.%Y %H:%M') }}</td>
+          <td>
+            <div class="fw-semibold">{{ o.customer_name }}</div>
+            <div class="small text-muted">{% if o.is_guest_checkout %}Гостевой заказ{% else %}{{ o.user.display_name if o.user else 'Авторизованный пользователь' }}{% endif %}</div>
+            {% if o.phone %}<div class="text-muted">{{ o.phone }}</div>{% endif %}
+          </td>
+          <td class="fw-bold">{{ o.total_amount()|money }} ₽{% if o.promo_code %}<div class="small text-success">{{ o.promo_code }}: −{{ o.discount_amount|money }} ₽</div>{% endif %}</td>
+          <td><span class="status-badge {{ o.status_badge_class }}">{{ o.status_label }}</span></td>
+          <td>
+            <ul class="mb-0 ps-3">
+              {% for it in o.items[:3] %}
+                <li><strong>{{ it.product_name }}</strong> × {{ it.quantity }}</li>
+              {% endfor %}
+            </ul>
+            {% if o.items|length > 3 %}
+              <div class="small text-muted">ещё {{ o.items|length - 3 }} поз.</div>
+            {% endif %}
+          </td>
+          <td class="text-end">
+            <div class="admin-actions">
+              <a class="pill-btn pill-secondary" href="{{ url_for('admin.order_detail', order_id=o.id) }}">Подробнее</a>
+              <form method="post" action="{{ url_for('admin.order_status', order_id=o.id) }}">
+                <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                <input type="hidden" name="redirect_to" value="{{ request.full_path }}">
+                <div class="admin-actions">
+                  <select name="status" class="form-select form-select-sm">
+                    {% for status_key, status_label in order_status_choices %}
+                      <option value="{{ status_key }}" {% if o.normalized_status == status_key %}selected{% endif %}>{{ status_label }}</option>
+                    {% endfor %}
+                  </select>
+                  <button class="pill-btn pill-primary" type="submit">OK</button>
+                </div>
+              </form>
+            </div>
+          </td>
+        </tr>
+      {% endfor %}
+      </tbody>
+    </table>
+  </div>
+
+  {% if not orders.items %}
+    <div class="text-muted mt-3">Заказы не найдены.</div>
+  {% endif %}
+
+  {% with pagination=orders %}
+    {% include 'includes/_pagination.html' %}
+  {% endwith %}
+</div>
+{% endblock %}

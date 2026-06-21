@@ -1,0 +1,68 @@
+{% extends "base.html" %}
+{% block title %}Корзина{% endblock %}
+
+{% block content %}
+<h1 class="section-title mb-3">Корзина</h1>
+
+<div class="surface p-3">
+  {% if not items %}
+    <div class="text-muted">Корзина пуста.</div>
+    <div class="mt-3">
+      <a class="btn btn-primary" href="{{ url_for('main.catalog') }}">Перейти в каталог</a>
+    </div>
+  {% else %}
+    <div class="table-responsive">
+      <table class="table align-middle mb-0">
+        <thead>
+          <tr>
+            <th>Товар</th>
+            <th style="width:220px;">Кол-во</th>
+            <th style="width:140px;">Цена</th>
+            <th style="width:160px;" class="text-end">Сумма</th>
+            <th style="width:120px;" class="text-end">Действия</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for it in items %}
+          <tr>
+            <td class="fw-semibold">
+              {{ it.product.name }}
+              <div class="small text-muted">В наличии: {{ it.available_stock }}</div>
+            </td>
+            <td>
+              <form method="post" action="{{ url_for('main.update_cart', product_id=it.product.id) }}" class="d-flex align-items-center gap-2">
+                <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                <button class="btn btn-outline-secondary btn-sm" type="submit" name="action" value="decrease">−</button>
+                <input type="number" min="1" max="{{ it.available_stock }}" name="quantity" value="{{ it.quantity }}" class="form-control form-control-sm" style="max-width:80px;">
+                <button class="btn btn-outline-secondary btn-sm" type="submit" name="action" value="increase">+</button>
+                <button class="btn btn-primary btn-sm" type="submit" name="action" value="set">Обновить</button>
+              </form>
+            </td>
+            <td>{{ it.product.price|money }} ₽</td>
+            <td class="text-end fw-bold">{{ it.line_total|money }} ₽</td>
+            <td class="text-end">
+              <form method="post" action="{{ url_for('main.remove_from_cart', product_id=it.product.id) }}" onsubmit="return confirm('Удалить из корзины?');">
+                <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                <button class="pill-btn pill-danger" type="submit">
+                  🗑 <span>Удалить</span>
+                </button>
+              </form>
+            </td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+
+    <div class="order-total mt-3">
+      <span>Итого</span>
+      <span>{{ total|money }} ₽</span>
+    </div>
+
+    <div class="d-flex gap-2 mt-3 flex-wrap">
+      <a class="btn btn-outline-secondary" href="{{ url_for('main.catalog') }}">Продолжить покупки</a>
+      <a class="btn btn-primary" href="{{ url_for('main.checkout') }}">Оформить заказ</a>
+    </div>
+  {% endif %}
+</div>
+{% endblock %}

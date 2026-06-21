@@ -1,0 +1,82 @@
+{% extends "base.html" %}
+{% block title %}{% if mode == 'edit' %}Редактирование промокода{% else %}Новый промокод{% endif %} — Админка{% endblock %}
+
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-4 flex-wrap gap-2">
+  <h1 class="section-title mb-0">{% if mode == 'edit' %}Редактирование промокода{% else %}Добавление промокода{% endif %}</h1>
+  <a class="btn btn-outline-secondary" href="{{ url_for('admin.promocodes_list') }}">Назад</a>
+</div>
+
+<div class="surface p-3">
+  <form method="post">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+
+    <div class="row g-3">
+      <div class="col-md-4">
+        <label class="form-label">Код промокода</label>
+        <input class="form-control" name="code" value="{{ item.code if item else '' }}" placeholder="SALE10" required maxlength="64">
+        <div class="form-text">Латинские буквы, цифры, дефис или подчёркивание.</div>
+      </div>
+
+      <div class="col-md-4">
+        <label class="form-label">Тип скидки</label>
+        <select name="discount_type" class="form-select">
+          {% set current_type = item.discount_type if item else 'percent' %}
+          <option value="percent" {% if current_type == 'percent' %}selected{% endif %}>Процентная скидка</option>
+          <option value="fixed" {% if current_type == 'fixed' %}selected{% endif %}>Фиксированная сумма</option>
+        </select>
+      </div>
+
+      <div class="col-md-4">
+        <label class="form-label">Размер скидки</label>
+        <input class="form-control" type="number" step="0.01" min="0.01" name="discount_value" value="{{ item.discount_value if item else '' }}" placeholder="10" required>
+        <div class="form-text">Для процента — значение от 0.01 до 100.</div>
+      </div>
+
+      <div class="col-md-4">
+        <label class="form-label">Минимальная сумма заказа</label>
+        <input class="form-control" type="number" step="0.01" min="0" name="min_order_amount" value="{{ item.min_order_amount if item else '0.00' }}">
+      </div>
+
+      <div class="col-md-4">
+        <label class="form-label">Лимит использований</label>
+        <input class="form-control" type="number" min="1" name="usage_limit" value="{{ item.usage_limit if item and item.usage_limit else '' }}" placeholder="Без лимита">
+      </div>
+
+      <div class="col-md-4 d-flex align-items-end">
+        <div class="form-check form-switch mb-2">
+          <input class="form-check-input" type="checkbox" name="is_active" id="isActive" {% if not item or item.is_active %}checked{% endif %}>
+          <label class="form-check-label" for="isActive">Промокод активен</label>
+        </div>
+      </div>
+
+      <div class="col-md-4">
+        <label class="form-label">Дата начала</label>
+        <input class="form-control" type="date" name="starts_at" value="{{ item.starts_at.strftime('%Y-%m-%d') if item and item.starts_at else '' }}">
+      </div>
+
+      <div class="col-md-4">
+        <label class="form-label">Дата окончания</label>
+        <input class="form-control" type="date" name="ends_at" value="{{ item.ends_at.strftime('%Y-%m-%d') if item and item.ends_at else '' }}">
+      </div>
+
+      <div class="col-md-4">
+        {% if item %}
+          <label class="form-label">Использовано</label>
+          <input class="form-control" value="{{ item.used_count }}" disabled>
+        {% endif %}
+      </div>
+
+      <div class="col-12">
+        <label class="form-label">Описание</label>
+        <textarea class="form-control" name="description" rows="3" maxlength="255" placeholder="Например: скидка для первого заказа">{{ item.description if item and item.description else '' }}</textarea>
+      </div>
+    </div>
+
+    <div class="d-flex gap-2 mt-4 flex-wrap">
+      <button class="btn btn-primary" type="submit">Сохранить</button>
+      <a class="btn btn-outline-secondary" href="{{ url_for('admin.promocodes_list') }}">Отмена</a>
+    </div>
+  </form>
+</div>
+{% endblock %}

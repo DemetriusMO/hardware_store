@@ -1,0 +1,130 @@
+{% extends "base.html" %}
+{% block title %}{{ product.name }} — Хоз.Магазин{% endblock %}
+
+{% block content %}
+<div class="row g-3 mb-4">
+  <div class="col-lg-5">
+    <div class="surface p-3 h-100">
+      <div class="product-media">
+        <img src="{{ product.display_image_url }}" alt="{{ product.name }}">
+      </div>
+    </div>
+  </div>
+
+  <div class="col-lg-7">
+    <div class="surface p-4 h-100">
+      <div class="d-flex flex-wrap gap-2 mb-2">
+        <span class="badge text-bg-light">{{ product.category.name }}</span>
+        {% if product.stock > 0 %}
+          <span class="badge text-bg-success">{{ product.stock_label }}</span>
+        {% else %}
+          <span class="badge text-bg-secondary">{{ product.stock_label }}</span>
+        {% endif %}
+      </div>
+
+      <h1 class="mb-2">{{ product.name }}</h1>
+      <div class="review-summary mb-3">
+        <span class="review-stars">{{ '★' * (product.average_rating|round(0, 'floor')|int) }}{{ '☆' * (5 - (product.average_rating|round(0, 'floor')|int)) }}</span>
+        <span class="fw-semibold">{{ product.average_rating }}</span>
+        <span class="text-muted">· отзывов: {{ product.reviews_count }}</span>
+      </div>
+      <div class="ozon-price mb-3">{{ product.price|money }} ₽</div>
+
+      {% if product.description %}
+        <p class="text-muted">{{ product.description }}</p>
+      {% else %}
+        <p class="text-muted">Описание пока не указано.</p>
+      {% endif %}
+
+      <form method="post" action="{{ url_for('main.add_to_cart', product_id=product.id) }}" class="d-flex flex-wrap gap-2 align-items-end mt-4">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+        <div>
+          <label class="form-label text-muted mb-1">Количество</label>
+          <input class="form-control" type="number" name="quantity" min="1" max="{{ product.stock if product.stock > 0 else 1 }}" value="1" style="width:110px;">
+        </div>
+        <button type="submit" class="btn btn-primary" {% if product.stock <= 0 %}disabled{% endif %}>В корзину</button>
+        <a class="btn btn-outline-secondary" href="{{ url_for('main.catalog') }}">Назад в каталог</a>
+      </form>
+    </div>
+  </div>
+</div>
+
+<div class="row g-3 mb-4">
+  <div class="col-lg-7">
+    <div class="surface p-3 h-100">
+      <div class="d-flex justify-content-between align-items-center mb-3">
+        <h2 class="section-title mb-0">Отзывы</h2>
+        <span class="text-muted small">Опубликовано: {{ approved_reviews|length }}</span>
+      </div>
+
+      {% if approved_reviews %}
+        <div class="review-list">
+          {% for review in approved_reviews %}
+            <div class="review-item">
+              <div class="d-flex justify-content-between flex-wrap gap-2 mb-1">
+                <div>
+                  <div class="fw-semibold">{{ review.title }}</div>
+                  <div class="small text-muted">{{ review.author_name }} · {{ review.created_at.strftime('%d.%m.%Y') if review.created_at else '' }}</div>
+                </div>
+                <div class="review-stars">{{ review.stars }}</div>
+              </div>
+              <div>{{ review.body }}</div>
+            </div>
+          {% endfor %}
+        </div>
+      {% else %}
+        <div class="text-muted">Пока нет опубликованных отзывов. Оставьте первый отзыв после покупки.</div>
+      {% endif %}
+    </div>
+  </div>
+
+  <div class="col-lg-5">
+    <div class="surface p-3 h-100">
+      <h2 class="section-title mb-3">Оставить отзыв</h2>
+      {% if current_user.is_authenticated %}
+        {% if user_review and not user_review.is_approved %}
+          <div class="alert alert-warning py-2">Ваш отзыв сохранён, но ещё ждёт модерации. Вы можете обновить его ниже.</div>
+        {% elif user_review and user_review.is_approved %}
+          <div class="alert alert-info py-2">У вас уже есть опубликованный отзыв. Его можно обновить — он снова уйдёт на модерацию.</div>
+        {% endif %}
+        <form method="post" action="{{ url_for('main.product_review_submit', slug=product.slug) }}">
+          <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+          <div class="mb-3">
+            <label class="form-label">Оценка</label>
+            <select class="form-select" name="rating" required>
+              {% set current_rating = user_review.rating if user_review else 5 %}
+              {% for value in [5,4,3,2,1] %}
+                <option value="{{ value }}" {% if current_rating == value %}selected{% endif %}>{{ value }} / 5</option>
+              {% endfor %}
+            </select>
+          </div>
+          <div class="mb-3">
+            <label class="form-label">Заголовок</label>
+            <input class="form-control" name="title" value="{{ user_review.title if user_review else '' }}" required>
+          </div>
+          <div class="mb-3">
+            <label class="form-label">Комментарий</label>
+            <textarea class="form-control" name="body" rows="5" required>{{ user_review.body if user_review else '' }}</textarea>
+          </div>
+          <button class="btn btn-primary w-100" type="submit">Отправить на модерацию</button>
+        </form>
+      {% else %}
+        <div class="text-muted">Чтобы оставить отзыв, нужно войти в аккаунт.</div>
+        <a class="btn btn-outline-primary mt-3" href="{{ url_for('auth.login') }}">Войти</a>
+      {% endif %}
+    </div>
+  </div>
+</div>
+
+{% if related_products %}
+  <div class="d-flex justify-content-between align-items-center mb-3">
+    <h2 class="section-title mb-0">Похожие товары</h2>
+    <a class="small" href="{{ url_for('main.catalog_category', slug=product.category.slug) }}">Смотреть категорию</a>
+  </div>
+  <div class="product-grid">
+    {% for product in related_products %}
+      {% include 'includes/_product_card.html' %}
+    {% endfor %}
+  </div>
+{% endif %}
+{% endblock %}

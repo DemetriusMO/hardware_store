@@ -1,0 +1,91 @@
+{% extends "base.html" %}
+{% block title %}Админка{% endblock %}
+
+{% block content %}
+<h1 class="section-title mb-4">Админ-панель</h1>
+
+<div class="row g-3 mb-3">
+  <div class="col-md-3">
+    <div class="mini-stat">
+      <div class="mini-stat-label">Товары</div>
+      <div class="mini-stat-value">{{ total_products }}</div>
+    </div>
+  </div>
+  <div class="col-md-3">
+    <div class="mini-stat">
+      <div class="mini-stat-label">Заказы</div>
+      <div class="mini-stat-value">{{ total_orders }}</div>
+    </div>
+  </div>
+  <div class="col-md-3">
+    <div class="mini-stat">
+      <div class="mini-stat-label">Отзывы на модерации</div>
+      <div class="mini-stat-value">{{ pending_reviews }}</div>
+    </div>
+  </div>
+  <div class="col-md-3">
+    <div class="mini-stat">
+      <div class="mini-stat-label">Средний чек</div>
+      <div class="mini-stat-value">{{ average_order_value|money }} ₽</div>
+    </div>
+  </div>
+</div>
+
+<div class="row g-3">
+  <div class="col-md-4">
+    <div class="surface p-3 h-100">
+      <h5 class="mb-2">Товары</h5>
+      <p class="text-muted mb-3">Всего: <strong>{{ total_products }}</strong></p>
+      <a class="btn btn-primary w-100" href="{{ url_for('admin.products') }}">Управление товарами</a>
+    </div>
+  </div>
+
+  <div class="col-md-4">
+    <div class="surface p-3 h-100">
+      <h5 class="mb-2">Заказы</h5>
+      <p class="text-muted mb-3">Всего: <strong>{{ total_orders }}</strong></p>
+      <a class="btn btn-primary w-100" href="{{ url_for('admin.orders') }}">Список заказов</a>
+    </div>
+  </div>
+
+  <div class="col-md-4">
+    <div class="surface p-3 h-100">
+      <h5 class="mb-2">Отчёты</h5>
+      <p class="text-muted mb-3">Пользователи: <strong>{{ total_users }}</strong></p>
+      <a class="btn btn-primary w-100" href="{{ url_for('admin.reports') }}">Смотреть отчёты</a>
+    </div>
+  </div>
+
+  <div class="col-md-4">
+    <div class="surface p-3 h-100">
+      <h5 class="mb-2">Отзывы</h5>
+      <p class="text-muted mb-3">Ожидают модерации: <strong>{{ pending_reviews }}</strong></p>
+      <a class="btn btn-primary w-100" href="{{ url_for('admin.reviews_list') }}">Модерация отзывов</a>
+    </div>
+  </div>
+
+  <div class="col-md-4">
+    <div class="surface p-3 h-100">
+      <h5 class="mb-2">Новости</h5>
+      <p class="text-muted mb-3">Всего: <strong>{{ total_news }}</strong></p>
+      <a class="btn btn-primary w-100" href="{{ url_for('admin.news_list') }}">Управление новостями</a>
+    </div>
+  </div>
+
+  <div class="col-md-4">
+    <div class="surface p-3 h-100">
+      <h5 class="mb-2">Заявки на звонок</h5>
+      <p class="text-muted mb-3">Всего: <strong>{{ total_callbacks }}</strong></p>
+      <a class="btn btn-primary w-100" href="{{ url_for('admin.callbacks_list') }}">Список заявок</a>
+    </div>
+  </div>
+
+  <div class="col-md-4">
+    <div class="surface p-3 h-100">
+      <h5 class="mb-2">Промокоды</h5>
+      <p class="text-muted mb-3">Активные: <strong>{{ active_promocodes }}</strong> / всего: <strong>{{ total_promocodes }}</strong></p>
+      <a class="btn btn-primary w-100" href="{{ url_for('admin.promocodes_list') }}">Управление промокодами</a>
+    </div>
+  </div>
+</div>
+{% endblock %}

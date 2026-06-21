@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% block title %}404 — Страница не найдена{% endblock %}
+{% block content %}
+<div class="error-shell">
+  <div class="error-code">404</div>
+  <h1 class="mb-3">Страница не найдена</h1>
+  <p class="text-muted mb-4">Возможно, ссылка устарела или страница была перемещена.</p>
+  <div class="d-flex gap-2 flex-wrap justify-content-center">
+    <a class="btn btn-primary" href="{{ url_for('main.catalog') }}">Перейти в каталог</a>
+    <a class="btn btn-outline-secondary" href="{{ url_for('main.index') }}">На главную</a>
+  </div>
+</div>
+{% endblock %}

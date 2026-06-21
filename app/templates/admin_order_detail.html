@@ -1,0 +1,149 @@
+{% extends "base.html" %}
+{% block title %}{{ order.display_number }} — Админка{% endblock %}
+
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-3">
+  <h1 class="section-title mb-0">Заказ {{ order.display_number }}</h1>
+  <a class="btn btn-outline-secondary" href="{{ url_for('admin.orders') }}">Назад к списку</a>
+</div>
+
+<div class="row g-3">
+  <div class="col-lg-8">
+    <div class="surface p-3 mb-3">
+      <div class="d-flex justify-content-between align-items-start gap-3 mb-3 flex-wrap">
+        <div>
+          <div class="text-muted small">Создан</div>
+          <div class="fw-semibold">{{ order.created_at.strftime('%d.%m.%Y %H:%M') if order.created_at else '' }}</div>
+        </div>
+        <div>
+          <div class="text-muted small">Текущий статус</div>
+          <div><span class="status-badge {{ order.status_badge_class }}">{{ order.status_label }}</span></div>
+        </div>
+        <div>
+          <div class="text-muted small">Сумма</div>
+          <div class="fs-5 fw-bold">{{ order.total_amount()|money }} ₽</div>
+          {% if order.promo_code %}<div class="small text-success">{{ order.promo_code }}: −{{ order.discount_amount|money }} ₽</div>{% endif %}
+        </div>
+      </div>
+
+      <div class="table-responsive">
+        <table class="table align-middle mb-0">
+          <thead>
+            <tr>
+              <th>Товар</th>
+              <th style="width: 110px;">Кол-во</th>
+              <th style="width: 130px;">Цена</th>
+              <th style="width: 150px;" class="text-end">Сумма</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for item in order.items %}
+              <tr>
+                <td>
+                  <div class="fw-semibold">{{ item.product_name }}</div>
+                  <div class="small text-muted">ID товара: {{ item.product_id }}</div>
+                </td>
+                <td>{{ item.quantity }}</td>
+                <td>{{ item.price|money }} ₽</td>
+                <td class="text-end fw-bold">{{ (item.price * item.quantity)|money }} ₽</td>
+              </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+
+      {% if order.discount_amount and order.discount_amount > 0 %}
+        <div class="mt-3 border-top pt-3">
+          <div class="d-flex justify-content-between text-muted">
+            <div>Сумма до скидки</div>
+            <div>{{ order.subtotal_amount()|money }} ₽</div>
+          </div>
+          <div class="d-flex justify-content-between text-success">
+            <div>Скидка{% if order.promo_code %} по промокоду {{ order.promo_code }}{% endif %}</div>
+            <div>−{{ order.discount_amount|money }} ₽</div>
+          </div>
+          <div class="d-flex justify-content-between fw-bold fs-5 mt-1">
+            <div>Итого</div>
+            <div>{{ order.total_amount()|money }} ₽</div>
+          </div>
+        </div>
+      {% endif %}
+    </div>
+
+    <div class="surface p-3">
+      <h5 class="mb-3">История статусов</h5>
+      {% if order.status_history %}
+        <div class="history-timeline">
+          {% for entry in order.status_history %}
+            <div class="history-item">
+              <div class="history-dot"></div>
+              <div>
+                <div class="d-flex align-items-center flex-wrap gap-2">
+                  <div class="fw-semibold">{{ entry.new_status_label }}</div>
+                  {% if entry.old_status %}
+                    <span class="text-muted small">из «{{ entry.old_status_label }}»</span>
+                  {% endif %}
+                </div>
+                <div class="small text-muted">{{ entry.created_at.strftime('%d.%m.%Y %H:%M') if entry.created_at else '' }} • {{ entry.actor_name }}</div>
+                {% if entry.comment %}<div class="mt-1">{{ entry.comment }}</div>{% endif %}
+              </div>
+            </div>
+          {% endfor %}
+        </div>
+      {% else %}
+        <div class="text-muted">История статусов пока пуста.</div>
+      {% endif %}
+    </div>
+  </div>
+
+  <div class="col-lg-4">
+    <div class="surface p-3 mb-3">
+      <h5 class="mb-3">Клиент</h5>
+      <div class="mb-2">
+        <div class="text-muted small">Имя</div>
+        <div class="fw-semibold">{{ order.customer_name }}</div>
+      </div>
+      <div class="mb-2">
+        <div class="text-muted small">Телефон</div>
+        <div>{{ order.phone or '—' }}</div>
+      </div>
+      <div class="mb-2">
+        <div class="text-muted small">Email</div>
+        <div>{{ order.email or order.user.email or '—' }}</div>
+      </div>
+      <div class="mb-2">
+        <div class="text-muted small">Тип заказа</div>
+        <div>{% if order.is_guest_checkout %}Гостевой{% else %}Авторизованный{% endif %}</div>
+      </div>
+      <div class="mb-0">
+        <div class="text-muted small">Адрес</div>
+        <div>{{ order.address or '—' }}</div>
+      </div>
+    </div>
+
+    <div class="surface p-3">
+      <h5 class="mb-3">Обновить статус</h5>
+      <form method="post" action="{{ url_for('admin.order_status', order_id=order.id) }}">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+        <input type="hidden" name="redirect_to" value="{{ url_for('admin.order_detail', order_id=order.id) }}">
+
+        <div class="mb-3">
+          <label class="form-label">Новый статус</label>
+          <select name="status" class="form-select">
+            {% for status_key, status_label in order_status_choices %}
+              <option value="{{ status_key }}" {% if order.normalized_status == status_key %}selected{% endif %}>{{ status_label }}</option>
+            {% endfor %}
+          </select>
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label">Комментарий менеджера</label>
+          <textarea name="comment" class="form-control" rows="4" placeholder="Например: клиент подтвердил доставку на завтра"></textarea>
+        </div>
+
+        <button class="btn btn-primary w-100" type="submit">Сохранить</button>
+      </form>
+    </div>
+  </div>
+</div>
+{% endblock %}

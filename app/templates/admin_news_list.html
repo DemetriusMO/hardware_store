@@ -1,0 +1,62 @@
+{% extends "base.html" %}
+{% block title %}Новости — Админка{% endblock %}
+
+{% block content %}
+<div class="d-flex align-items-center justify-content-between mb-3">
+  <h1 class="section-title mb-0">Новости</h1>
+  <a class="btn btn-primary" href="{{ url_for('admin.news_create') }}"><i class="bi bi-plus-lg"></i> Добавить новость</a>
+</div>
+
+<div class="surface p-3">
+  {% if not items.items %}
+    <p class="text-muted mb-0">Новостей пока нет. Нажмите «Добавить новость».</p>
+  {% else %}
+    <div class="d-flex justify-content-between align-items-center mb-3">
+      <div class="text-muted">Всего: {{ items.total }}</div>
+      {% if items.pages > 1 %}<div class="text-muted small">Страница {{ items.page }} из {{ items.pages }}</div>{% endif %}
+    </div>
+    <div class="table-responsive">
+      <table class="table align-middle mb-0">
+        <thead>
+          <tr>
+            <th style="width: 90px;">ID</th>
+            <th>Заголовок</th>
+            <th style="width: 160px;">Статус</th>
+            <th style="width: 180px;">Дата</th>
+            <th style="width: 220px;" class="text-end">Действия</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for n in items.items %}
+          <tr>
+            <td>#{{ n.id }}</td>
+            <td>
+              <div class="fw-semibold">{{ n.title }}</div>
+              <div class="text-muted small">{{ (n.body[:120] ~ ('…' if n.body|length > 120 else '')) }}</div>
+            </td>
+            <td>
+              {% if n.is_published %}
+                <span class="badge text-bg-success">Опубликовано</span>
+              {% else %}
+                <span class="badge text-bg-secondary">Скрыто</span>
+              {% endif %}
+            </td>
+            <td class="text-muted">{{ n.created_at.strftime('%d.%m.%Y %H:%M') if n.created_at else '' }}</td>
+            <td class="text-end">
+              <a class="btn btn-sm btn-outline-primary" href="{{ url_for('admin.news_edit', news_id=n.id) }}"><i class="bi bi-pencil"></i> Редактировать</a>
+              <form class="d-inline" method="post" action="{{ url_for('admin.news_delete', news_id=n.id, page=items.page) }}" onsubmit="return confirm('Удалить новость?');">
+                <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                <button class="btn btn-sm btn-outline-danger" type="submit"><i class="bi bi-trash"></i></button>
+              </form>
+            </td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+    {% with pagination=items %}
+      {% include 'includes/_pagination.html' %}
+    {% endwith %}
+  {% endif %}
+</div>
+{% endblock %}

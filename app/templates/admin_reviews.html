@@ -1,0 +1,84 @@
+{% extends "base.html" %}
+{% block title %}Отзывы — Админка{% endblock %}
+
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-3">
+  <h1 class="section-title mb-0">Отзывы</h1>
+  <a class="btn btn-outline-secondary" href="{{ url_for('admin.dashboard') }}">Назад</a>
+</div>
+
+<div class="surface p-3 mb-3">
+  <form method="get" class="row g-2 align-items-end">
+    <div class="col-md-4">
+      <label class="form-label">Поиск</label>
+      <input class="form-control" name="q" value="{{ q or '' }}" placeholder="Товар, автор, текст отзыва">
+    </div>
+    <div class="col-md-3">
+      <label class="form-label">Статус</label>
+      <select name="status" class="form-select">
+        <option value="pending" {% if status == 'pending' %}selected{% endif %}>На модерации</option>
+        <option value="approved" {% if status == 'approved' %}selected{% endif %}>Опубликованные</option>
+        <option value="all" {% if status == 'all' %}selected{% endif %}>Все</option>
+      </select>
+    </div>
+    <div class="col-md-2">
+      <label class="form-label">Оценка</label>
+      <select name="rating" class="form-select">
+        <option value="">Любая</option>
+        {% for value in [5,4,3,2,1] %}
+          <option value="{{ value }}" {% if rating == value %}selected{% endif %}>{{ value }}/5</option>
+        {% endfor %}
+      </select>
+    </div>
+    <div class="col-md-3 d-flex gap-2">
+      <button class="btn btn-primary w-100">Применить</button>
+      <a class="btn btn-outline-secondary" href="{{ url_for('admin.reviews_list') }}">×</a>
+    </div>
+  </form>
+</div>
+
+{% if items.items %}
+  <div class="review-list">
+    {% for review in items.items %}
+      <div class="surface p-3 mb-3">
+        <div class="d-flex justify-content-between flex-wrap gap-2 mb-2">
+          <div>
+            <div class="fw-semibold">{{ review.title }}</div>
+            <div class="small text-muted">
+              {{ review.product.name }} · {{ review.author_name }} · {{ review.created_at.strftime('%d.%m.%Y %H:%M') if review.created_at else '' }}
+            </div>
+          </div>
+          <div class="text-end">
+            <div class="review-stars">{{ review.stars }}</div>
+            <div class="small text-muted">{% if review.is_approved %}Опубликован{% else %}На модерации{% endif %}</div>
+          </div>
+        </div>
+        <div class="mb-3">{{ review.body }}</div>
+        <div class="admin-actions justify-content-start">
+          {% if not review.is_approved %}
+            <form method="post" action="{{ url_for('admin.review_approve', review_id=review.id) }}">
+              <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+              <button class="pill-btn pill-primary" type="submit">Опубликовать</button>
+            </form>
+          {% else %}
+            <form method="post" action="{{ url_for('admin.review_reject', review_id=review.id) }}">
+              <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+              <button class="pill-btn pill-secondary" type="submit">Скрыть</button>
+            </form>
+          {% endif %}
+          <form method="post" action="{{ url_for('admin.review_delete', review_id=review.id) }}" onsubmit="return confirm('Удалить отзыв?');">
+            <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+            <button class="pill-btn pill-danger" type="submit">Удалить</button>
+          </form>
+        </div>
+      </div>
+    {% endfor %}
+  </div>
+
+  {% with pagination=items %}
+    {% include 'includes/_pagination.html' %}
+  {% endwith %}
+{% else %}
+  <div class="surface p-4 text-muted">Отзывы по выбранным фильтрам не найдены.</div>
+{% endif %}
+{% endblock %}

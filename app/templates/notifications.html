@@ -1,0 +1,52 @@
+{% extends "base.html" %}
+{% block title %}Уведомления{% endblock %}
+
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-3">
+  <h1 class="section-title mb-0">Уведомления</h1>
+  <form method="post" action="{{ url_for('orders.notifications_read_all') }}">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+    <button class="btn btn-outline-secondary" type="submit">Прочитать все</button>
+  </form>
+</div>
+
+<div class="surface p-3">
+  {% if not notifications.items %}
+    <div class="text-muted">Уведомлений пока нет.</div>
+  {% else %}
+    <div class="d-flex justify-content-between align-items-center mb-3">
+      <div class="text-muted">Всего: {{ notifications.total }}</div>
+      {% if notifications.pages > 1 %}<div class="text-muted small">Страница {{ notifications.page }} из {{ notifications.pages }}</div>{% endif %}
+    </div>
+    <div class="list-group">
+      {% for n in notifications.items %}
+        <div class="list-group-item" style="background: transparent; border-color: var(--border); color: var(--text);">
+          <div class="d-flex justify-content-between align-items-start gap-3">
+            <div>
+              <div class="{% if not n.is_read %}fw-semibold{% endif %}">
+                {% if not n.is_read %}<span class="status-badge status-new me-2" style="padding:4px 10px;">Новое</span>{% endif %}
+                {{ n.message }}
+              </div>
+              <div class="text-muted small mt-1">{{ n.created_at.strftime("%d.%m.%Y %H:%M") }}</div>
+            </div>
+
+            <div class="text-end">
+              {% if not n.is_read %}
+                <form method="post" action="{{ url_for('orders.notification_read', note_id=n.id, page=notifications.page) }}">
+                  <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                  <button class="pill-btn pill-primary" type="submit">✓ Прочитано</button>
+                </form>
+              {% else %}
+                <span class="text-muted">прочитано</span>
+              {% endif %}
+            </div>
+          </div>
+        </div>
+      {% endfor %}
+    </div>
+    {% with pagination=notifications %}
+      {% include 'includes/_pagination.html' %}
+    {% endwith %}
+  {% endif %}
+</div>
+{% endblock %}

@@ -1,0 +1,131 @@
+{% extends "base.html" %}
+{% block title %}ИИ-консультант — Хоз.Магазин{% endblock %}
+
+{% block content %}
+<div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-3">
+  <div>
+    <h1 class="section-title mb-1">ИИ-консультант по товарам</h1>
+    <div class="text-muted">Задавайте только вопросы о товарах нашего магазина и работе магазина: каталог, цены, наличие, доставка, оплата, заказы, скидки и похожие темы.</div>
+  </div>
+  <form method="post" action="{{ url_for('ai.assistant') }}">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+    <input type="hidden" name="action" value="clear">
+    <button class="btn btn-outline-secondary" type="submit">Очистить историю</button>
+  </form>
+</div>
+
+<div class="row g-3">
+  <div class="col-lg-8">
+    <div class="surface p-3 mb-3">
+      <div class="d-flex flex-wrap gap-2 align-items-center mb-3">
+        <span class="badge {% if ai_enabled %}text-bg-success{% else %}text-bg-warning{% endif %}">
+          {% if ai_enabled %}Режим Ollama{% else %}Демо-режим{% endif %}
+        </span>
+        <span class="text-muted small">{% if ai_enabled %}Консультант отвечает только по товарам магазина и вопросам, связанным с магазином. Локальная модель: {{ ollama_model }}.{% else %}Даже без активного AI-режима консультант ограничен вопросами по товарам магазина и каталогу.{% endif %}</span>
+      </div>
+      <form method="post" action="{{ url_for('ai.assistant') }}" class="ai-form">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+        <label class="form-label">Ваш запрос</label>
+        <textarea class="form-control mb-2" name="question" rows="4" placeholder="Например: нужен товар для уборки кухни до 1000 ₽, есть ли в наличии стремянка, как оформить доставку заказа.">{{ question or '' }}</textarea>
+        <div class="d-flex justify-content-end align-items-center flex-wrap gap-2">
+          <button class="btn btn-primary" type="submit">Получить подбор</button>
+        </div>
+      </form>
+    </div>
+
+    {% if history %}
+      <div class="surface p-3 mb-3">
+        <div class="d-flex justify-content-between align-items-center mb-2">
+          <h2 class="h5 mb-0">Последние сообщения</h2>
+          <span class="text-muted small">{{ history|length }} сообщений</span>
+        </div>
+        <div class="ai-chat-list">
+          {% for item in history %}
+            <div class="ai-message {{ 'ai-message-user' if item.role == 'user' else 'ai-message-assistant' }}">
+              <div class="d-flex justify-content-between align-items-start gap-2">
+                <div class="ai-message-role">{{ 'Вы' if item.role == 'user' else 'ИИ-консультант' }}</div>
+                <form method="post" action="{{ url_for('ai.assistant') }}" class="d-inline">
+                  <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                  <input type="hidden" name="action" value="delete_message">
+                  <input type="hidden" name="message_index" value="{{ loop.index0 }}">
+                  <button class="btn btn-sm btn-outline-secondary" type="submit">Удалить</button>
+                </form>
+              </div>
+              <div>{{ item.text }}</div>
+            </div>
+          {% endfor %}
+        </div>
+      </div>
+    {% endif %}
+
+    {% if result %}
+      <div class="surface p-3 mb-3">
+        <div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-2">
+          <h2 class="h5 mb-0">Ответ консультанта</h2>
+          <span class="badge {% if result.mode == 'ollama' %}text-bg-primary{% else %}text-bg-secondary{% endif %}">
+            {{ 'Ollama' if result.mode == 'ollama' else 'Локальный подбор' }}
+          </span>
+        </div>
+        <p class="mb-2">{{ result.answer }}</p>
+        {% if result.follow_up %}
+          <div class="ai-follow-up mb-2">{{ result.follow_up }}</div>
+        {% endif %}
+        {% if result.note %}
+          <div class="text-muted small">{{ result.note }}</div>
+        {% endif %}
+        <div class="text-muted small mt-2">Проанализировано релевантных товаров: {{ result.candidate_count }}</div>
+      </div>
+
+      {% if result.recommendations %}
+        <div class="surface p-3">
+          <h2 class="h5 mb-3">Рекомендованные товары</h2>
+          <div class="row g-3 mb-2">
+            {% for recommendation in result.recommendations %}
+              <div class="col-12">
+                <div class="ai-recommendation-card">
+                  <div class="row g-3 align-items-center">
+                    <div class="col-md-3 col-lg-2">
+                      <img class="ai-recommendation-image" src="{{ recommendation.product.display_image_url }}" alt="{{ recommendation.product.name }}">
+                    </div>
+                    <div class="col-md-9 col-lg-10">
+                      <div class="d-flex justify-content-between align-items-start flex-wrap gap-2">
+                        <div>
+                          <div class="fw-semibold mb-1">{{ recommendation.product.name }}</div>
+                          <div class="text-muted small mb-2">{{ recommendation.product.category.name if recommendation.product.category else 'Без категории' }} · {{ recommendation.product.stock_label }}</div>
+                        </div>
+                        <div class="fs-5 fw-bold">{{ recommendation.product.price|money }} ₽</div>
+                      </div>
+                      <p class="mb-2">{{ recommendation.reason }}</p>
+                      <div class="d-flex gap-2 flex-wrap">
+                        <a class="btn btn-sm btn-outline-secondary" href="{{ url_for('main.product_detail', slug=recommendation.product.slug) }}">Карточка товара</a>
+                        <form method="post" action="{{ url_for('main.add_to_cart', product_id=recommendation.product.id) }}" class="d-inline-flex gap-2">
+                          <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                          <input type="hidden" name="quantity" value="1">
+                          <button class="btn btn-sm btn-primary" type="submit" {% if recommendation.product.stock <= 0 %}disabled{% endif %}>В корзину</button>
+                        </form>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            {% endfor %}
+          </div>
+        </div>
+      {% endif %}
+    {% endif %}
+  </div>
+
+  <div class="col-lg-4">
+    <div class="surface p-3 mb-3">
+      <h2 class="h5 mb-2">Как лучше спрашивать</h2>
+      <ul class="small text-muted mb-0 ai-tips-list">
+        <li>укажи, для чего нужен товар;</li>
+        <li>добавь бюджет, если он важен;</li>
+        <li>напиши, где будешь использовать товар: кухня, ванная, ремонт, уборка;</li>
+        <li>уточни, что важнее: цена, наличие, рейтинг или конкретная категория.</li>
+      </ul>
+    </div>
+
+  </div>
+</div>
+{% endblock %}

@@ -1,0 +1,72 @@
+{% extends "base.html" %}
+{% block title %}Магазин хозяйственных товаров{% endblock %}
+
+{% block content %}
+<div class="surface hero-main p-4 mb-4">
+  <div class="hero-main-text">
+    <h1 class="mb-1">Магазин хозяйственных товаров</h1>
+    <p class="text-muted mb-3">Товары для дома, ремонта и ухода за садом</p>
+  </div>
+  <img class="hero-main-logo" src="{{ url_for('static', filename='images/site-logo.png') }}" alt="Хоз.Магазин">
+  <div class="d-flex gap-2 flex-wrap">
+    <a class="btn btn-primary" href="{{ url_for('main.catalog') }}">Перейти в каталог</a>
+    <a class="btn btn-outline-secondary" href="{{ url_for('main.news') }}">Новости магазина</a>
+    <a class="btn btn-outline-secondary" href="{{ url_for('ai.assistant') }}">Спросить ИИ-консультанта</a>
+  </div>
+</div>
+
+{% if categories %}
+<div class="surface p-3 mb-4">
+  <div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-2">
+    <h2 class="section-title mb-0">Категории</h2>
+    <a class="small" href="{{ url_for('main.catalog') }}">Открыть весь каталог</a>
+  </div>
+  <div class="d-flex flex-wrap gap-2">
+    {% for c in categories %}
+      <a class="category-chip" href="{{ url_for('main.catalog_category', slug=c.slug) }}">{{ c.name }} <span>{{ category_counts.get(c.id, 0) }}</span></a>
+    {% endfor %}
+  </div>
+</div>
+{% endif %}
+
+<div class="row g-3 mb-4">
+  <div class="col-lg-7">
+    <div class="surface p-3 h-100">
+      <h5 class="mb-2">Контакты</h5>
+      <div class="text-muted small">Телефон: <a href="tel:{{ store_phone|replace(' ', '')|replace('(', '')|replace(')', '')|replace('-', '') }}">{{ store_phone }}</a></div>
+      <div class="text-muted small">VK: <a href="{{ store_vk_url }}" target="_blank" rel="noopener">сообщество</a></div>
+      <div class="mt-2">
+        <a class="btn btn-outline-primary btn-sm" href="{{ url_for('main.contacts') }}">Подробнее</a>
+      </div>
+    </div>
+  </div>
+  <div class="col-lg-5">
+    <div class="surface p-3 h-100">
+      <div class="d-flex align-items-center justify-content-between">
+        <h5 class="mb-2">Свежие новости</h5>
+        <a class="small" href="{{ url_for('main.news') }}">Все новости</a>
+      </div>
+      <div class="d-flex flex-column gap-2">
+        {% for n in (latest_news|default([])) %}
+          <div class="border-bottom pb-2">
+            <div class="fw-semibold">{{ n.title }}</div>
+            <div class="text-muted small">{{ n.created_at.strftime("%d.%m.%Y") if n.created_at else "" }}</div>
+          </div>
+        {% else %}
+          <div class="text-muted">Пока новостей нет.</div>
+        {% endfor %}
+      </div>
+    </div>
+  </div>
+</div>
+
+<h2 class="section-title mb-3">Популярные товары</h2>
+
+<div class="product-grid">
+  {% for product in featured_products %}
+    {% include 'includes/_product_card.html' %}
+  {% else %}
+    <div class="text-muted">Нет товаров.</div>
+  {% endfor %}
+</div>
+{% endblock %}

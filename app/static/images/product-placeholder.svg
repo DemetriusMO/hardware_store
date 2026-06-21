@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="600" viewBox="0 0 800 600" role="img" aria-label="Нет изображения">
+  <defs>
+    <linearGradient id="g" x1="0" x2="1" y1="0" y2="1">
+      <stop offset="0%" stop-color="#f4f7fb"/>
+      <stop offset="100%" stop-color="#dfe8f5"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="600" rx="32" fill="url(#g)"/>
+  <rect x="170" y="120" width="460" height="320" rx="28" fill="#ffffff" stroke="#c7d3e3" stroke-width="8"/>
+  <circle cx="290" cy="225" r="42" fill="#c9d6e8"/>
+  <path d="M220 370l95-95c15-15 39-15 54 0l31 31 54-54c16-16 41-16 57 0l69 69v49H220z" fill="#9eb6d2"/>
+  <path d="M228 456h344" stroke="#8ba2be" stroke-width="12" stroke-linecap="round"/>
+  <text x="400" y="525" text-anchor="middle" font-family="Arial, sans-serif" font-size="34" fill="#58708e">Нет изображения</text>
+</svg>

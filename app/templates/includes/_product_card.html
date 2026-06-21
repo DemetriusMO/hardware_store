@@ -1,0 +1,26 @@
+<div class="ozon-card h-100">
+  <img class="ozon-img" src="{{ product.display_image_url }}" alt="{{ product.name }}">
+  <div class="ozon-body d-flex flex-column">
+    <div class="d-flex justify-content-between align-items-start gap-2 mb-2">
+      <div class="ozon-price mb-0">{{ product.price|money }} ₽</div>
+      {% if product.category %}<span class="badge text-bg-light">{{ product.category.name }}</span>{% endif %}
+    </div>
+    <div class="ozon-title">{{ product.name }}</div>
+    <div class="review-summary compact-review mb-2">
+      <span class="review-stars">{{ '★' * (product.average_rating|round(0, 'floor')|int) }}{{ '☆' * (5 - (product.average_rating|round(0, 'floor')|int)) }}</span>
+      <span class="text-muted small">{{ product.average_rating }} · {{ product.reviews_count }}</span>
+    </div>
+    <div class="small text-muted mb-2">{{ product.stock_label }}</div>
+    <div class="small text-muted mb-3">{{ product.short_description }}</div>
+    <div class="mt-auto">
+      <div class="ozon-actions mb-2">
+        <a class="pill-btn pill-secondary" href="{{ url_for('main.product_detail', slug=product.slug) }}">Подробнее</a>
+      </div>
+      <form method="post" action="{{ url_for('main.add_to_cart', product_id=product.id) }}" class="card-cart-form">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+        <input type="number" name="quantity" min="1" max="{{ product.stock if product.stock > 0 else 1 }}" value="1" class="form-control form-control-sm" {% if product.stock <= 0 %}disabled{% endif %}>
+        <button type="submit" class="pill-btn pill-primary" {% if product.stock <= 0 %}disabled{% endif %}>В корзину</button>
+      </form>
+    </div>
+  </div>
+</div>

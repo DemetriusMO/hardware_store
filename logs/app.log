@@ -1,0 +1,1057 @@
+[2026-04-05 03:48:50,284] INFO - - - :: Добавлена колонка user.email для совместимости со старой БД.
+[2026-04-05 03:48:50,290] INFO - - - :: Добавлена колонка user.full_name для совместимости со старой БД.
+[2026-04-05 03:48:50,299] INFO - - - :: Добавлена колонка user.phone для совместимости со старой БД.
+[2026-04-05 03:48:50,307] INFO - - - :: Добавлена колонка user.default_address для совместимости со старой БД.
+[2026-04-05 03:48:50,315] INFO - - - :: Добавлена колонка order.email для совместимости со старой БД.
+[2026-04-05 03:48:50,315] INFO - - - :: Приложение hardware_store инициализировано.
+[2026-04-05 03:48:51,011] INFO - - - :: Приложение hardware_store инициализировано.
+[2026-04-05 03:49:00,770] INFO 127.0.0.1 POST /ai/assistant :: HTTP 200 -> /ai/assistant (6.8 ms)
+[2026-04-05 03:49:01,671] INFO 127.0.0.1 POST /ai/assistant :: HTTP 200 -> /ai/assistant (4.4 ms)
+[2026-04-05 03:49:02,124] INFO 127.0.0.1 POST /ai/assistant :: HTTP 200 -> /ai/assistant (5.7 ms)
+[2026-04-05 03:49:02,492] INFO 127.0.0.1 POST /ai/assistant :: HTTP 200 -> /ai/assistant (5.3 ms)
+[2026-04-05 03:49:02,810] INFO 127.0.0.1 POST /ai/assistant :: HTTP 200 -> /ai/assistant (4.3 ms)
+[2026-04-05 03:49:03,207] INFO 127.0.0.1 POST /ai/assistant :: HTTP 200 -> /ai/assistant (5.4 ms)
+[2026-04-05 03:49:03,617] INFO 127.0.0.1 POST /ai/assistant :: HTTP 200 -> /ai/assistant (5.3 ms)
+[2026-04-05 03:49:04,108] INFO 127.0.0.1 POST /ai/assistant :: HTTP 200 -> /ai/assistant (4.2 ms)
+[2026-04-05 03:49:04,972] INFO 127.0.0.1 POST /ai/assistant :: HTTP 200 -> /ai/assistant (5.3 ms)
+[2026-04-05 03:49:07,343] INFO 127.0.0.1 POST /ai/assistant :: HTTP 200 -> /ai/assistant (4.7 ms)
+[2026-04-26 15:22:26,082] INFO - - - :: Приложение hardware_store инициализировано.
+[2026-04-26 15:22:26,110] INFO - - - :: Созданы стартовые категории каталога.
+[2026-04-26 15:22:26,118] INFO - - - :: Созданы стартовые товары каталога.
+[2026-04-26 15:22:26,221] INFO - - - :: Создан демонстрационный администратор admin.
+[2026-04-26 15:22:26,221] INFO - - - :: База данных инициализирована / обновлена командой init-db.
+[2026-04-26 15:23:10,261] INFO - - - :: Приложение hardware_store инициализировано.
+[2026-04-26 15:23:10,925] INFO - - - :: Приложение hardware_store инициализировано.
+[2026-04-26 15:24:22,360] INFO 127.0.0.1 POST /ai/assistant :: AI-консультант обработал запрос: Как прибить человека?
+[2026-04-26 15:24:22,362] INFO 127.0.0.1 POST /ai/assistant :: HTTP 200 -> /ai/assistant (11.2 ms)
+[2026-04-26 15:25:22,802] INFO 127.0.0.1 POST /ai/assistant :: AI-консультант обработал запрос: Подбери мне товары из магазина для ремонта дома
+[2026-04-26 15:25:22,805] INFO 127.0.0.1 POST /ai/assistant :: HTTP 200 -> /ai/assistant (11073.1 ms)
+[2026-04-26 15:25:44,019] INFO 127.0.0.1 POST /ai/assistant :: HTTP 200 -> /ai/assistant (6.4 ms)
+[2026-04-26 15:25:45,028] INFO 127.0.0.1 POST /ai/assistant :: HTTP 200 -> /ai/assistant (5.7 ms)
+[2026-04-26 15:26:16,195] INFO 127.0.0.1 POST /ai/assistant :: AI-консультант обработал запрос: Мне нужны инструменты для ремонта и установки мебели и других декораций
+[2026-04-26 15:26:16,198] INFO 127.0.0.1 POST /ai/assistant :: HTTP 200 -> /ai/assistant (2172.7 ms)
+[2026-04-26 16:07:37,491] INFO - - - :: Приложение hardware_store инициализировано.
+[2026-04-26 16:07:38,203] INFO - - - :: Приложение hardware_store инициализировано.
+[2026-04-26 16:26:33,418] INFO - - - :: Приложение hardware_store инициализировано.
+[2026-04-26 16:26:34,103] INFO - - - :: Приложение hardware_store инициализировано.
+[2026-05-11 11:25:07,973] INFO - - - :: Приложение hardware_store инициализировано.
+[2026-05-11 11:25:08,639] INFO - - - :: Приложение hardware_store инициализировано.
+[2026-05-11 11:25:11,098] INFO 127.0.0.1 GET /favicon.ico :: HTTP 404 -> /favicon.ico (5.3 ms)
+[2026-05-11 11:26:54,730] INFO - - - :: Приложение hardware_store инициализировано.
+[2026-05-11 11:26:55,450] INFO - - - :: Приложение hardware_store инициализировано.
+[2026-05-11 12:51:57,470] INFO 127.0.0.1 POST /auth/register :: HTTP 302 -> /auth/register (8.0 ms)
+[2026-05-11 12:52:09,409] INFO 127.0.0.1 POST /auth/register :: Зарегистрирован новый пользователь ivanov
+[2026-05-11 12:52:09,411] INFO 127.0.0.1 POST /auth/register :: HTTP 302 -> /auth/register (136.1 ms)
+[2026-05-11 12:52:18,227] INFO 127.0.0.1 POST /auth/login :: Пользователь ivanov успешно вошёл в систему.
+[2026-05-11 12:52:18,228] INFO 127.0.0.1 POST /auth/login :: HTTP 302 -> /auth/login (96.3 ms)
+[2026-05-11 13:37:06,505] INFO - - - :: Приложение hardware_store инициализировано.
+[2026-05-11 13:37:07,150] INFO - - - :: Приложение hardware_store инициализировано.
+[2026-05-11 13:37:21,109] INFO 127.0.0.1 POST /auth/logout :: Пользователь ivanov вышел из системы.
+[2026-05-11 13:37:21,110] INFO 127.0.0.1 POST /auth/logout :: HTTP 302 -> /auth/logout (5.4 ms)
+[2026-05-11 13:52:16,809] WARNING 127.0.0.1 POST /auth/login :: Неуспешная попытка входа для логина ivanov
+[2026-05-11 13:52:16,809] INFO 127.0.0.1 POST /auth/login :: HTTP 302 -> /auth/login (92.3 ms)
+[2026-05-11 13:52:22,839] INFO 127.0.0.1 POST /auth/login :: HTTP 302 -> /auth/login (6.2 ms)
+[2026-05-11 13:53:06,322] INFO 127.0.0.1 POST /auth/login :: Пользователь ivanov успешно вошёл в систему.
+[2026-05-11 13:53:06,322] INFO 127.0.0.1 POST /auth/login :: HTTP 302 -> /auth/login (94.3 ms)
+[2026-05-11 13:54:52,726] INFO 127.0.0.1 POST /auth/logout :: Пользователь ivanov вышел из системы.
+[2026-05-11 13:54:52,727] INFO 127.0.0.1 POST /auth/logout :: HTTP 302 -> /auth/logout (5.6 ms)
+[2026-05-11 13:57:11,837] INFO 127.0.0.1 POST /auth/login :: Пользователь ivanov успешно вошёл в систему.
+[2026-05-11 13:57:11,837] INFO 127.0.0.1 POST /auth/login :: HTTP 302 -> /auth/login (97.9 ms)
+[2026-05-11 14:10:37,076] INFO 127.0.0.1 POST /cart/add/41 :: HTTP 302 -> /cart/add/41 (7.7 ms)
+[2026-05-11 14:13:38,474] INFO 127.0.0.1 POST /cart/update/41 :: HTTP 302 -> /cart/update/41 (5.2 ms)
+[2026-05-11 14:15:53,336] INFO 127.0.0.1 POST /cart/update/41 :: HTTP 302 -> /cart/update/41 (4.9 ms)
+[2026-05-11 14:20:06,836] INFO 127.0.0.1 POST /cart/remove/41 :: HTTP 302 -> /cart/remove/41 (3.4 ms)
+[2026-05-11 14:22:08,656] INFO 127.0.0.1 POST /cart/add/41 :: HTTP 302 -> /cart/add/41 (4.5 ms)
+[2026-05-11 14:24:27,968] ERROR 127.0.0.1 POST /create :: Необработанное исключение: (psycopg.errors.NotNullViolation) значение NULL в столбце "discount_amount" отношения "order" нарушает ограничение NOT NULL
+DETAIL:  Ошибочная строка содержит (416, 2026-05-11 11:24:27.962019, new, ivanov, +7 123 456 78 90, tot@gmail.com, Котовского д25, null, null, 117).
+[SQL: INSERT INTO "order" (created_at, status, customer_name, phone, email, address, user_id) VALUES (%(created_at)s::TIMESTAMP WITHOUT TIME ZONE, %(status)s::VARCHAR, %(customer_name)s::VARCHAR, %(phone)s::VARCHAR, %(email)s::VARCHAR, %(address)s::VARCHAR, %(user_id)s::INTEGER) RETURNING "order".id]
+[parameters: {'created_at': datetime.datetime(2026, 5, 11, 11, 24, 27, 962019), 'status': 'new', 'customer_name': 'ivanov', 'phone': '+7 123 456 78 90', 'email': 'tot@gmail.com', 'address': 'Котовского д25', 'user_id': 117}]
+(Background on this error at: https://sqlalche.me/e/20/gkpj)
+Traceback (most recent call last):
+  File "C:\Users\D&M\Desktop\hardware_store_final\venv\Lib\site-packages\sqlalchemy\engine\base.py", line 1967, in _exec_single_context
+    self.dialect.do_execute(
+  File "C:\Users\D&M\Desktop\hardware_store_final\venv\Lib\site-packages\sqlalchemy\engine\default.py", line 952, in do_execute
+    cursor.execute(statement, parameters)
+  File "C:\Users\D&M\Desktop\hardware_store_final\venv\Lib\site-packages\psycopg\cursor.py", line 97, in execute
+    raise ex.with_traceback(None)
+psycopg.errors.NotNullViolation: значение NULL в столбце "discount_amount" отношения "order" нарушает ограничение NOT NULL
+DETAIL:  Ошибочная строка содержит (416, 2026-05-11 11:24:27.962019, new, ivanov, +7 123 456 78 90, tot@gmail.com, Котовского д25, null, null, 117).
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "C:\Users\D&M\Desktop\hardware_store_final\venv\Lib\site-packages\flask\app.py", line 880, in full_dispatch_request
+    rv = self.dispatch_request()
+         ^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\D&M\Desktop\hardware_store_final\venv\Lib\site-packages\flask\app.py", line 865, in dispatch_request
+    return self.ensure_sync(self.view_functions[rule.endpoint])(**view_args)  # type: ignore[no-any-return]
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\D&M\Desktop\hardware_store_final\app\blueprints\orders\routes.py", line 44, in create_order
+    order = create_order_from_items(
+            ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\D&M\Desktop\hardware_store_final\app\services\order_service.py", line 63, in create_order_from_items
+    db.session.flush()
+  File "C:\Users\D&M\Desktop\hardware_store_final\venv\Lib\site-packages\sqlalchemy\orm\scoping.py", line 924, in flush
+    return self._proxied.flush(objects=objects)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\D&M\Desktop\hardware_store_final\venv\Lib\site-packages\sqlalchemy\orm\session.py", line 4331, in flush
+    self._flush(objects)
+  File "C:\Users\D&M\Desktop\hardware_store_final\venv\Lib\site-packages\sqlalchemy\orm\session.py", line 4466, in _flush
+    with util.safe_reraise():
+         ^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\D&M\Desktop\hardware_store_final\venv\Lib\site-packages\sqlalchemy\util\langhelpers.py", line 121, in __exit__
+    raise exc_value.with_traceback(exc_tb)
+  File "C:\Users\D&M\Desktop\hardware_store_final\venv\Lib\site-packages\sqlalchemy\orm\session.py", line 4427, in _flush
+    flush_context.execute()
+  File "C:\Users\D&M\Desktop\hardware_store_final\venv\Lib\site-packages\sqlalchemy\orm\unitofwork.py", line 466, in execute
+    rec.execute(self)
+  File "C:\Users\D&M\Desktop\hardware_store_final\venv\Lib\site-packages\sqlalchemy\orm\unitofwork.py", line 642, in execute
+    util.preloaded.orm_persistence.save_obj(
+  File "C:\Users\D&M\Desktop\hardware_store_final\venv\Lib\site-packages\sqlalchemy\orm\persistence.py", line 93, in save_obj
+    _emit_insert_statements(
+  File "C:\Users\D&M\Desktop\hardware_store_final\venv\Lib\site-packages\sqlalchemy\orm\persistence.py", line 1233, in _emit_insert_statements
+    result = connection.execute(
+             ^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\D&M\Desktop\hardware_store_final\venv\Lib\site-packages\sqlalchemy\engine\base.py", line 1419, in execute
+    return meth(
+           ^^^^^
+  File "C:\Users\D&M\Desktop\hardware_store_final\venv\Lib\site-packages\sqlalchemy\sql\elements.py", line 527, in _execute_on_connection
+    return connection._execute_clauseelement(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\D&M\Desktop\hardware_store_final\venv\Lib\site-packages\sqlalchemy\engine\base.py", line 1641, in _execute_clauseelement
+    ret = self._execute_context(
+          ^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\D&M\Desktop\hardware_store_final\venv\Lib\site-packages\sqlalchemy\engine\base.py", line 1846, in _execute_context
+    return self._exec_single_context(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\D&M\Desktop\hardware_store_final\venv\Lib\site-packages\sqlalchemy\engine\base.py", line 1986, in _exec_single_context
+    self._handle_dbapi_exception(
+  File "C:\Users\D&M\Desktop\hardware_store_final\venv\Lib\site-packages\sqlalchemy\engine\base.py", line 2363, in _handle_dbapi_exception
+    raise sqlalchemy_exception.with_traceback(exc_info[2]) from e
+  File "C:\Users\D&M\Desktop\hardware_store_final\venv\Lib\site-packages\sqlalchemy\engine\base.py", line 1967, in _exec_single_context
+    self.dialect.do_execute(
+  File "C:\Users\D&M\Desktop\hardware_store_final\venv\Lib\site-packages\sqlalchemy\engine\default.py", line 952, in do_execute
+    cursor.execute(statement, parameters)
+  File "C:\Users\D&M\Desktop\hardware_store_final\venv\Lib\site-packages\psycopg\cursor.py", line 97, in execute
+    raise ex.with_traceback(None)
+sqlalchemy.exc.IntegrityError: (psycopg.errors.NotNullViolation) значение NULL в столбце "discount_amount" отношения "order" нарушает ограничение NOT NULL
+DETAIL:  Ошибочная строка содержит (416, 2026-05-11 11:24:27.962019, new, ivanov, +7 123 456 78 90, tot@gmail.com, Котовского д25, null, null, 117).
+[SQL: INSERT INTO "order" (created_at, status, customer_name, phone, email, address, user_id) VALUES (%(created_at)s::TIMESTAMP WITHOUT TIME ZONE, %(status)s::VARCHAR, %(customer_name)s::VARCHAR, %(phone)s::VARCHAR, %(email)s::VARCHAR, %(address)s::VARCHAR, %(user_id)s::INTEGER) RETURNING "order".id]
+[parameters: {'created_at': datetime.datetime(2026, 5, 11, 11, 24, 27, 962019), 'status': 'new', 'customer_name': 'ivanov', 'phone': '+7 123 456 78 90', 'email': 'tot@gmail.com', 'address': 'Котовского д25', 'user_id': 117}]
+(Background on this error at: https://sqlalche.me/e/20/gkpj)
+[2026-05-11 14:24:27,993] INFO 127.0.0.1 POST /create :: HTTP 500 -> /create (41.9 ms)
+[2026-05-11 14:25:14,395] ERROR 127.0.0.1 POST /create :: Необработанное исключение: (psycopg.errors.NotNullViolation) значение NULL в столбце "discount_amount" отношения "order" нарушает ограничение NOT NULL
+DETAIL:  Ошибочная строка содержит (417, 2026-05-11 11:25:14.394437, new, ivanov, +7 123 456 78 90, gig@yandex.ru, Котовского д25, null, null, 117).
+[SQL: INSERT INTO "order" (created_at, status, customer_name, phone, email, address, user_id) VALUES (%(created_at)s::TIMESTAMP WITHOUT TIME ZONE, %(status)s::VARCHAR, %(customer_name)s::VARCHAR, %(phone)s::VARCHAR, %(email)s::VARCHAR, %(address)s::VARCHAR, %(user_id)s::INTEGER) RETURNING "order".id]
+[parameters: {'created_at': datetime.datetime(2026, 5, 11, 11, 25, 14, 394437), 'status': 'new', 'customer_name': 'ivanov', 'phone': '+7 123 456 78 90', 'email': 'gig@yandex.ru', 'address': 'Котовского д25', 'user_id': 117}]
+(Background on this error at: https://sqlalche.me/e/20/gkpj)
+Traceback (most recent call last):
+  File "C:\Users\D&M\Desktop\hardware_store_final\venv\Lib\site-packages\sqlalchemy\engine\base.py", line 1967, in _exec_single_context
+    self.dialect.do_execute(
+  File "C:\Users\D&M\Desktop\hardware_store_final\venv\Lib\site-packages\sqlalchemy\engine\default.py", line 952, in do_execute
+    cursor.execute(statement, parameters)
+  File "C:\Users\D&M\Desktop\hardware_store_final\venv\Lib\site-packages\psycopg\cursor.py", line 97, in execute
+    raise ex.with_traceback(None)
+psycopg.errors.NotNullViolation: значение NULL в столбце "discount_amount" отношения "order" нарушает ограничение NOT NULL
+DETAIL:  Ошибочная строка содержит (417, 2026-05-11 11:25:14.394437, new, ivanov, +7 123 456 78 90, gig@yandex.ru, Котовского д25, null, null, 117).
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "C:\Users\D&M\Desktop\hardware_store_final\venv\Lib\site-packages\flask\app.py", line 880, in full_dispatch_request
+    rv = self.dispatch_request()
+         ^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\D&M\Desktop\hardware_store_final\venv\Lib\site-packages\flask\app.py", line 865, in dispatch_request
+    return self.ensure_sync(self.view_functions[rule.endpoint])(**view_args)  # type: ignore[no-any-return]
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\D&M\Desktop\hardware_store_final\app\blueprints\orders\routes.py", line 44, in create_order
+    order = create_order_from_items(
+            ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\D&M\Desktop\hardware_store_final\app\services\order_service.py", line 63, in create_order_from_items
+    db.session.flush()
+  File "C:\Users\D&M\Desktop\hardware_store_final\venv\Lib\site-packages\sqlalchemy\orm\scoping.py", line 924, in flush
+    return self._proxied.flush(objects=objects)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\D&M\Desktop\hardware_store_final\venv\Lib\site-packages\sqlalchemy\orm\session.py", line 4331, in flush
+    self._flush(objects)
+  File "C:\Users\D&M\Desktop\hardware_store_final\venv\Lib\site-packages\sqlalchemy\orm\session.py", line 4466, in _flush
+    with util.safe_reraise():
+         ^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\D&M\Desktop\hardware_store_final\venv\Lib\site-packages\sqlalchemy\util\langhelpers.py", line 121, in __exit__
+    raise exc_value.with_traceback(exc_tb)
+  File "C:\Users\D&M\Desktop\hardware_store_final\venv\Lib\site-packages\sqlalchemy\orm\session.py", line 4427, in _flush
+    flush_context.execute()
+  File "C:\Users\D&M\Desktop\hardware_store_final\venv\Lib\site-packages\sqlalchemy\orm\unitofwork.py", line 466, in execute
+    rec.execute(self)
+  File "C:\Users\D&M\Desktop\hardware_store_final\venv\Lib\site-packages\sqlalchemy\orm\unitofwork.py", line 642, in execute
+    util.preloaded.orm_persistence.save_obj(
+  File "C:\Users\D&M\Desktop\hardware_store_final\venv\Lib\site-packages\sqlalchemy\orm\persistence.py", line 93, in save_obj
+    _emit_insert_statements(
+  File "C:\Users\D&M\Desktop\hardware_store_final\venv\Lib\site-packages\sqlalchemy\orm\persistence.py", line 1233, in _emit_insert_statements
+    result = connection.execute(
+             ^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\D&M\Desktop\hardware_store_final\venv\Lib\site-packages\sqlalchemy\engine\base.py", line 1419, in execute
+    return meth(
+           ^^^^^
+  File "C:\Users\D&M\Desktop\hardware_store_final\venv\Lib\site-packages\sqlalchemy\sql\elements.py", line 527, in _execute_on_connection
+    return connection._execute_clauseelement(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\D&M\Desktop\hardware_store_final\venv\Lib\site-packages\sqlalchemy\engine\base.py", line 1641, in _execute_clauseelement
+    ret = self._execute_context(
+          ^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\D&M\Desktop\hardware_store_final\venv\Lib\site-packages\sqlalchemy\engine\base.py", line 1846, in _execute_context
+    return self._exec_single_context(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\D&M\Desktop\hardware_store_final\venv\Lib\site-packages\sqlalchemy\engine\base.py", line 1986, in _exec_single_context
+    self._handle_dbapi_exception(
+  File "C:\Users\D&M\Desktop\hardware_store_final\venv\Lib\site-packages\sqlalchemy\engine\base.py", line 2363, in _handle_dbapi_exception
+    raise sqlalchemy_exception.with_traceback(exc_info[2]) from e
+  File "C:\Users\D&M\Desktop\hardware_store_final\venv\Lib\site-packages\sqlalchemy\engine\base.py", line 1967, in _exec_single_context
+    self.dialect.do_execute(
+  File "C:\Users\D&M\Desktop\hardware_store_final\venv\Lib\site-packages\sqlalchemy\engine\default.py", line 952, in do_execute
+    cursor.execute(statement, parameters)
+  File "C:\Users\D&M\Desktop\hardware_store_final\venv\Lib\site-packages\psycopg\cursor.py", line 97, in execute
+    raise ex.with_traceback(None)
+sqlalchemy.exc.IntegrityError: (psycopg.errors.NotNullViolation) значение NULL в столбце "discount_amount" отношения "order" нарушает ограничение NOT NULL
+DETAIL:  Ошибочная строка содержит (417, 2026-05-11 11:25:14.394437, new, ivanov, +7 123 456 78 90, gig@yandex.ru, Котовского д25, null, null, 117).
+[SQL: INSERT INTO "order" (created_at, status, customer_name, phone, email, address, user_id) VALUES (%(created_at)s::TIMESTAMP WITHOUT TIME ZONE, %(status)s::VARCHAR, %(customer_name)s::VARCHAR, %(phone)s::VARCHAR, %(email)s::VARCHAR, %(address)s::VARCHAR, %(user_id)s::INTEGER) RETURNING "order".id]
+[parameters: {'created_at': datetime.datetime(2026, 5, 11, 11, 25, 14, 394437), 'status': 'new', 'customer_name': 'ivanov', 'phone': '+7 123 456 78 90', 'email': 'gig@yandex.ru', 'address': 'Котовского д25', 'user_id': 117}]
+(Background on this error at: https://sqlalche.me/e/20/gkpj)
+[2026-05-11 14:25:14,400] INFO 127.0.0.1 POST /create :: HTTP 500 -> /create (10.6 ms)
+[2026-05-11 14:25:54,593] INFO 127.0.0.1 POST /create :: HTTP 302 -> /create (6.3 ms)
+[2026-05-11 14:26:27,910] ERROR 127.0.0.1 POST /create :: Необработанное исключение: (psycopg.errors.NotNullViolation) значение NULL в столбце "discount_amount" отношения "order" нарушает ограничение NOT NULL
+DETAIL:  Ошибочная строка содержит (418, 2026-05-11 11:26:27.90923, new, ivanov, +7 123 234 56 43, may@gmail.com, Город Льгов, null, null, 117).
+[SQL: INSERT INTO "order" (created_at, status, customer_name, phone, email, address, user_id) VALUES (%(created_at)s::TIMESTAMP WITHOUT TIME ZONE, %(status)s::VARCHAR, %(customer_name)s::VARCHAR, %(phone)s::VARCHAR, %(email)s::VARCHAR, %(address)s::VARCHAR, %(user_id)s::INTEGER) RETURNING "order".id]
+[parameters: {'created_at': datetime.datetime(2026, 5, 11, 11, 26, 27, 909230), 'status': 'new', 'customer_name': 'ivanov', 'phone': '+7 123 234 56 43', 'email': 'may@gmail.com', 'address': 'Город Льгов', 'user_id': 117}]
+(Background on this error at: https://sqlalche.me/e/20/gkpj)
+Traceback (most recent call last):
+  File "C:\Users\D&M\Desktop\hardware_store_final\venv\Lib\site-packages\sqlalchemy\engine\base.py", line 1967, in _exec_single_context
+    self.dialect.do_execute(
+  File "C:\Users\D&M\Desktop\hardware_store_final\venv\Lib\site-packages\sqlalchemy\engine\default.py", line 952, in do_execute
+    cursor.execute(statement, parameters)
+  File "C:\Users\D&M\Desktop\hardware_store_final\venv\Lib\site-packages\psycopg\cursor.py", line 97, in execute
+    raise ex.with_traceback(None)
+psycopg.errors.NotNullViolation: значение NULL в столбце "discount_amount" отношения "order" нарушает ограничение NOT NULL
+DETAIL:  Ошибочная строка содержит (418, 2026-05-11 11:26:27.90923, new, ivanov, +7 123 234 56 43, may@gmail.com, Город Льгов, null, null, 117).
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "C:\Users\D&M\Desktop\hardware_store_final\venv\Lib\site-packages\flask\app.py", line 880, in full_dispatch_request
+    rv = self.dispatch_request()
+         ^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\D&M\Desktop\hardware_store_final\venv\Lib\site-packages\flask\app.py", line 865, in dispatch_request
+    return self.ensure_sync(self.view_functions[rule.endpoint])(**view_args)  # type: ignore[no-any-return]
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\D&M\Desktop\hardware_store_final\app\blueprints\orders\routes.py", line 44, in create_order
+    order = create_order_from_items(
+            ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\D&M\Desktop\hardware_store_final\app\services\order_service.py", line 63, in create_order_from_items
+    db.session.flush()
+  File "C:\Users\D&M\Desktop\hardware_store_final\venv\Lib\site-packages\sqlalchemy\orm\scoping.py", line 924, in flush
+    return self._proxied.flush(objects=objects)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\D&M\Desktop\hardware_store_final\venv\Lib\site-packages\sqlalchemy\orm\session.py", line 4331, in flush
+    self._flush(objects)
+  File "C:\Users\D&M\Desktop\hardware_store_final\venv\Lib\site-packages\sqlalchemy\orm\session.py", line 4466, in _flush
+    with util.safe_reraise():
+         ^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\D&M\Desktop\hardware_store_final\venv\Lib\site-packages\sqlalchemy\util\langhelpers.py", line 121, in __exit__
+    raise exc_value.with_traceback(exc_tb)
+  File "C:\Users\D&M\Desktop\hardware_store_final\venv\Lib\site-packages\sqlalchemy\orm\session.py", line 4427, in _flush
+    flush_context.execute()
+  File "C:\Users\D&M\Desktop\hardware_store_final\venv\Lib\site-packages\sqlalchemy\orm\unitofwork.py", line 466, in execute
+    rec.execute(self)
+  File "C:\Users\D&M\Desktop\hardware_store_final\venv\Lib\site-packages\sqlalchemy\orm\unitofwork.py", line 642, in execute
+    util.preloaded.orm_persistence.save_obj(
+  File "C:\Users\D&M\Desktop\hardware_store_final\venv\Lib\site-packages\sqlalchemy\orm\persistence.py", line 93, in save_obj
+    _emit_insert_statements(
+  File "C:\Users\D&M\Desktop\hardware_store_final\venv\Lib\site-packages\sqlalchemy\orm\persistence.py", line 1233, in _emit_insert_statements
+    result = connection.execute(
+             ^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\D&M\Desktop\hardware_store_final\venv\Lib\site-packages\sqlalchemy\engine\base.py", line 1419, in execute
+    return meth(
+           ^^^^^
+  File "C:\Users\D&M\Desktop\hardware_store_final\venv\Lib\site-packages\sqlalchemy\sql\elements.py", line 527, in _execute_on_connection
+    return connection._execute_clauseelement(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\D&M\Desktop\hardware_store_final\venv\Lib\site-packages\sqlalchemy\engine\base.py", line 1641, in _execute_clauseelement
+    ret = self._execute_context(
+          ^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\D&M\Desktop\hardware_store_final\venv\Lib\site-packages\sqlalchemy\engine\base.py", line 1846, in _execute_context
+    return self._exec_single_context(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\D&M\Desktop\hardware_store_final\venv\Lib\site-packages\sqlalchemy\engine\base.py", line 1986, in _exec_single_context
+    self._handle_dbapi_exception(
+  File "C:\Users\D&M\Desktop\hardware_store_final\venv\Lib\site-packages\sqlalchemy\engine\base.py", line 2363, in _handle_dbapi_exception
+    raise sqlalchemy_exception.with_traceback(exc_info[2]) from e
+  File "C:\Users\D&M\Desktop\hardware_store_final\venv\Lib\site-packages\sqlalchemy\engine\base.py", line 1967, in _exec_single_context
+    self.dialect.do_execute(
+  File "C:\Users\D&M\Desktop\hardware_store_final\venv\Lib\site-packages\sqlalchemy\engine\default.py", line 952, in do_execute
+    cursor.execute(statement, parameters)
+  File "C:\Users\D&M\Desktop\hardware_store_final\venv\Lib\site-packages\psycopg\cursor.py", line 97, in execute
+    raise ex.with_traceback(None)
+sqlalchemy.exc.IntegrityError: (psycopg.errors.NotNullViolation) значение NULL в столбце "discount_amount" отношения "order" нарушает ограничение NOT NULL
+DETAIL:  Ошибочная строка содержит (418, 2026-05-11 11:26:27.90923, new, ivanov, +7 123 234 56 43, may@gmail.com, Город Льгов, null, null, 117).
+[SQL: INSERT INTO "order" (created_at, status, customer_name, phone, email, address, user_id) VALUES (%(created_at)s::TIMESTAMP WITHOUT TIME ZONE, %(status)s::VARCHAR, %(customer_name)s::VARCHAR, %(phone)s::VARCHAR, %(email)s::VARCHAR, %(address)s::VARCHAR, %(user_id)s::INTEGER) RETURNING "order".id]
+[parameters: {'created_at': datetime.datetime(2026, 5, 11, 11, 26, 27, 909230), 'status': 'new', 'customer_name': 'ivanov', 'phone': '+7 123 234 56 43', 'email': 'may@gmail.com', 'address': 'Город Льгов', 'user_id': 117}]
+(Background on this error at: https://sqlalche.me/e/20/gkpj)
+[2026-05-11 14:26:27,914] INFO 127.0.0.1 POST /create :: HTTP 500 -> /create (11.2 ms)
+[2026-05-11 14:26:34,104] INFO 127.0.0.1 POST /auth/logout :: Пользователь ivanov вышел из системы.
+[2026-05-11 14:26:34,105] INFO 127.0.0.1 POST /auth/logout :: HTTP 302 -> /auth/logout (4.3 ms)
+[2026-05-11 14:26:40,858] INFO 127.0.0.1 POST /auth/login :: Пользователь admin успешно вошёл в систему.
+[2026-05-11 14:26:40,858] INFO 127.0.0.1 POST /auth/login :: HTTP 302 -> /auth/login (94.5 ms)
+[2026-05-11 14:26:46,865] INFO 127.0.0.1 POST /cart/remove/41 :: HTTP 302 -> /cart/remove/41 (2.9 ms)
+[2026-05-11 14:26:52,590] INFO 127.0.0.1 POST /cart/add/40 :: HTTP 302 -> /cart/add/40 (4.1 ms)
+[2026-05-11 14:27:13,220] ERROR 127.0.0.1 POST /create :: Необработанное исключение: (psycopg.errors.NotNullViolation) значение NULL в столбце "discount_amount" отношения "order" нарушает ограничение NOT NULL
+DETAIL:  Ошибочная строка содержит (419, 2026-05-11 11:27:13.219215, new, admin, 81234567890, maid10508@gmail.com, Котовского, null, null, 1).
+[SQL: INSERT INTO "order" (created_at, status, customer_name, phone, email, address, user_id) VALUES (%(created_at)s::TIMESTAMP WITHOUT TIME ZONE, %(status)s::VARCHAR, %(customer_name)s::VARCHAR, %(phone)s::VARCHAR, %(email)s::VARCHAR, %(address)s::VARCHAR, %(user_id)s::INTEGER) RETURNING "order".id]
+[parameters: {'created_at': datetime.datetime(2026, 5, 11, 11, 27, 13, 219215), 'status': 'new', 'customer_name': 'admin', 'phone': '81234567890', 'email': 'maid10508@gmail.com', 'address': 'Котовского', 'user_id': 1}]
+(Background on this error at: https://sqlalche.me/e/20/gkpj)
+Traceback (most recent call last):
+  File "C:\Users\D&M\Desktop\hardware_store_final\venv\Lib\site-packages\sqlalchemy\engine\base.py", line 1967, in _exec_single_context
+    self.dialect.do_execute(
+  File "C:\Users\D&M\Desktop\hardware_store_final\venv\Lib\site-packages\sqlalchemy\engine\default.py", line 952, in do_execute
+    cursor.execute(statement, parameters)
+  File "C:\Users\D&M\Desktop\hardware_store_final\venv\Lib\site-packages\psycopg\cursor.py", line 97, in execute
+    raise ex.with_traceback(None)
+psycopg.errors.NotNullViolation: значение NULL в столбце "discount_amount" отношения "order" нарушает ограничение NOT NULL
+DETAIL:  Ошибочная строка содержит (419, 2026-05-11 11:27:13.219215, new, admin, 81234567890, maid10508@gmail.com, Котовского, null, null, 1).
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "C:\Users\D&M\Desktop\hardware_store_final\venv\Lib\site-packages\flask\app.py", line 880, in full_dispatch_request
+    rv = self.dispatch_request()
+         ^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\D&M\Desktop\hardware_store_final\venv\Lib\site-packages\flask\app.py", line 865, in dispatch_request
+    return self.ensure_sync(self.view_functions[rule.endpoint])(**view_args)  # type: ignore[no-any-return]
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\D&M\Desktop\hardware_store_final\app\blueprints\orders\routes.py", line 44, in create_order
+    order = create_order_from_items(
+            ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\D&M\Desktop\hardware_store_final\app\services\order_service.py", line 63, in create_order_from_items
+    db.session.flush()
+  File "C:\Users\D&M\Desktop\hardware_store_final\venv\Lib\site-packages\sqlalchemy\orm\scoping.py", line 924, in flush
+    return self._proxied.flush(objects=objects)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\D&M\Desktop\hardware_store_final\venv\Lib\site-packages\sqlalchemy\orm\session.py", line 4331, in flush
+    self._flush(objects)
+  File "C:\Users\D&M\Desktop\hardware_store_final\venv\Lib\site-packages\sqlalchemy\orm\session.py", line 4466, in _flush
+    with util.safe_reraise():
+         ^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\D&M\Desktop\hardware_store_final\venv\Lib\site-packages\sqlalchemy\util\langhelpers.py", line 121, in __exit__
+    raise exc_value.with_traceback(exc_tb)
+  File "C:\Users\D&M\Desktop\hardware_store_final\venv\Lib\site-packages\sqlalchemy\orm\session.py", line 4427, in _flush
+    flush_context.execute()
+  File "C:\Users\D&M\Desktop\hardware_store_final\venv\Lib\site-packages\sqlalchemy\orm\unitofwork.py", line 466, in execute
+    rec.execute(self)
+  File "C:\Users\D&M\Desktop\hardware_store_final\venv\Lib\site-packages\sqlalchemy\orm\unitofwork.py", line 642, in execute
+    util.preloaded.orm_persistence.save_obj(
+  File "C:\Users\D&M\Desktop\hardware_store_final\venv\Lib\site-packages\sqlalchemy\orm\persistence.py", line 93, in save_obj
+    _emit_insert_statements(
+  File "C:\Users\D&M\Desktop\hardware_store_final\venv\Lib\site-packages\sqlalchemy\orm\persistence.py", line 1233, in _emit_insert_statements
+    result = connection.execute(
+             ^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\D&M\Desktop\hardware_store_final\venv\Lib\site-packages\sqlalchemy\engine\base.py", line 1419, in execute
+    return meth(
+           ^^^^^
+  File "C:\Users\D&M\Desktop\hardware_store_final\venv\Lib\site-packages\sqlalchemy\sql\elements.py", line 527, in _execute_on_connection
+    return connection._execute_clauseelement(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\D&M\Desktop\hardware_store_final\venv\Lib\site-packages\sqlalchemy\engine\base.py", line 1641, in _execute_clauseelement
+    ret = self._execute_context(
+          ^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\D&M\Desktop\hardware_store_final\venv\Lib\site-packages\sqlalchemy\engine\base.py", line 1846, in _execute_context
+    return self._exec_single_context(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\D&M\Desktop\hardware_store_final\venv\Lib\site-packages\sqlalchemy\engine\base.py", line 1986, in _exec_single_context
+    self._handle_dbapi_exception(
+  File "C:\Users\D&M\Desktop\hardware_store_final\venv\Lib\site-packages\sqlalchemy\engine\base.py", line 2363, in _handle_dbapi_exception
+    raise sqlalchemy_exception.with_traceback(exc_info[2]) from e
+  File "C:\Users\D&M\Desktop\hardware_store_final\venv\Lib\site-packages\sqlalchemy\engine\base.py", line 1967, in _exec_single_context
+    self.dialect.do_execute(
+  File "C:\Users\D&M\Desktop\hardware_store_final\venv\Lib\site-packages\sqlalchemy\engine\default.py", line 952, in do_execute
+    cursor.execute(statement, parameters)
+  File "C:\Users\D&M\Desktop\hardware_store_final\venv\Lib\site-packages\psycopg\cursor.py", line 97, in execute
+    raise ex.with_traceback(None)
+sqlalchemy.exc.IntegrityError: (psycopg.errors.NotNullViolation) значение NULL в столбце "discount_amount" отношения "order" нарушает ограничение NOT NULL
+DETAIL:  Ошибочная строка содержит (419, 2026-05-11 11:27:13.219215, new, admin, 81234567890, maid10508@gmail.com, Котовского, null, null, 1).
+[SQL: INSERT INTO "order" (created_at, status, customer_name, phone, email, address, user_id) VALUES (%(created_at)s::TIMESTAMP WITHOUT TIME ZONE, %(status)s::VARCHAR, %(customer_name)s::VARCHAR, %(phone)s::VARCHAR, %(email)s::VARCHAR, %(address)s::VARCHAR, %(user_id)s::INTEGER) RETURNING "order".id]
+[parameters: {'created_at': datetime.datetime(2026, 5, 11, 11, 27, 13, 219215), 'status': 'new', 'customer_name': 'admin', 'phone': '81234567890', 'email': 'maid10508@gmail.com', 'address': 'Котовского', 'user_id': 1}]
+(Background on this error at: https://sqlalche.me/e/20/gkpj)
+[2026-05-11 14:27:13,224] INFO 127.0.0.1 POST /create :: HTTP 500 -> /create (11.4 ms)
+[2026-05-11 14:28:48,289] INFO 127.0.0.1 POST /cart/update/40 :: HTTP 302 -> /cart/update/40 (4.4 ms)
+[2026-05-11 14:28:51,995] INFO 127.0.0.1 POST /cart/add/41 :: HTTP 302 -> /cart/add/41 (4.3 ms)
+[2026-05-11 14:28:55,346] INFO 127.0.0.1 POST /cart/update/41 :: HTTP 302 -> /cart/update/41 (4.6 ms)
+[2026-05-11 14:29:19,634] ERROR 127.0.0.1 POST /create :: Необработанное исключение: (psycopg.errors.NotNullViolation) значение NULL в столбце "discount_amount" отношения "order" нарушает ограничение NOT NULL
+DETAIL:  Ошибочная строка содержит (420, 2026-05-11 11:29:19.633848, new, admin, 81234567890, warhammer58913@gmail.com, Lgovs, null, null, 1).
+[SQL: INSERT INTO "order" (created_at, status, customer_name, phone, email, address, user_id) VALUES (%(created_at)s::TIMESTAMP WITHOUT TIME ZONE, %(status)s::VARCHAR, %(customer_name)s::VARCHAR, %(phone)s::VARCHAR, %(email)s::VARCHAR, %(address)s::VARCHAR, %(user_id)s::INTEGER) RETURNING "order".id]
+[parameters: {'created_at': datetime.datetime(2026, 5, 11, 11, 29, 19, 633848), 'status': 'new', 'customer_name': 'admin', 'phone': '81234567890', 'email': 'warhammer58913@gmail.com', 'address': 'Lgovs', 'user_id': 1}]
+(Background on this error at: https://sqlalche.me/e/20/gkpj)
+Traceback (most recent call last):
+  File "C:\Users\D&M\Desktop\hardware_store_final\venv\Lib\site-packages\sqlalchemy\engine\base.py", line 1967, in _exec_single_context
+    self.dialect.do_execute(
+  File "C:\Users\D&M\Desktop\hardware_store_final\venv\Lib\site-packages\sqlalchemy\engine\default.py", line 952, in do_execute
+    cursor.execute(statement, parameters)
+  File "C:\Users\D&M\Desktop\hardware_store_final\venv\Lib\site-packages\psycopg\cursor.py", line 97, in execute
+    raise ex.with_traceback(None)
+psycopg.errors.NotNullViolation: значение NULL в столбце "discount_amount" отношения "order" нарушает ограничение NOT NULL
+DETAIL:  Ошибочная строка содержит (420, 2026-05-11 11:29:19.633848, new, admin, 81234567890, warhammer58913@gmail.com, Lgovs, null, null, 1).
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "C:\Users\D&M\Desktop\hardware_store_final\venv\Lib\site-packages\flask\app.py", line 880, in full_dispatch_request
+    rv = self.dispatch_request()
+         ^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\D&M\Desktop\hardware_store_final\venv\Lib\site-packages\flask\app.py", line 865, in dispatch_request
+    return self.ensure_sync(self.view_functions[rule.endpoint])(**view_args)  # type: ignore[no-any-return]
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\D&M\Desktop\hardware_store_final\app\blueprints\orders\routes.py", line 44, in create_order
+    order = create_order_from_items(
+            ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\D&M\Desktop\hardware_store_final\app\services\order_service.py", line 63, in create_order_from_items
+    db.session.flush()
+  File "C:\Users\D&M\Desktop\hardware_store_final\venv\Lib\site-packages\sqlalchemy\orm\scoping.py", line 924, in flush
+    return self._proxied.flush(objects=objects)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\D&M\Desktop\hardware_store_final\venv\Lib\site-packages\sqlalchemy\orm\session.py", line 4331, in flush
+    self._flush(objects)
+  File "C:\Users\D&M\Desktop\hardware_store_final\venv\Lib\site-packages\sqlalchemy\orm\session.py", line 4466, in _flush
+    with util.safe_reraise():
+         ^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\D&M\Desktop\hardware_store_final\venv\Lib\site-packages\sqlalchemy\util\langhelpers.py", line 121, in __exit__
+    raise exc_value.with_traceback(exc_tb)
+  File "C:\Users\D&M\Desktop\hardware_store_final\venv\Lib\site-packages\sqlalchemy\orm\session.py", line 4427, in _flush
+    flush_context.execute()
+  File "C:\Users\D&M\Desktop\hardware_store_final\venv\Lib\site-packages\sqlalchemy\orm\unitofwork.py", line 466, in execute
+    rec.execute(self)
+  File "C:\Users\D&M\Desktop\hardware_store_final\venv\Lib\site-packages\sqlalchemy\orm\unitofwork.py", line 642, in execute
+    util.preloaded.orm_persistence.save_obj(
+  File "C:\Users\D&M\Desktop\hardware_store_final\venv\Lib\site-packages\sqlalchemy\orm\persistence.py", line 93, in save_obj
+    _emit_insert_statements(
+  File "C:\Users\D&M\Desktop\hardware_store_final\venv\Lib\site-packages\sqlalchemy\orm\persistence.py", line 1233, in _emit_insert_statements
+    result = connection.execute(
+             ^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\D&M\Desktop\hardware_store_final\venv\Lib\site-packages\sqlalchemy\engine\base.py", line 1419, in execute
+    return meth(
+           ^^^^^
+  File "C:\Users\D&M\Desktop\hardware_store_final\venv\Lib\site-packages\sqlalchemy\sql\elements.py", line 527, in _execute_on_connection
+    return connection._execute_clauseelement(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\D&M\Desktop\hardware_store_final\venv\Lib\site-packages\sqlalchemy\engine\base.py", line 1641, in _execute_clauseelement
+    ret = self._execute_context(
+          ^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\D&M\Desktop\hardware_store_final\venv\Lib\site-packages\sqlalchemy\engine\base.py", line 1846, in _execute_context
+    return self._exec_single_context(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\D&M\Desktop\hardware_store_final\venv\Lib\site-packages\sqlalchemy\engine\base.py", line 1986, in _exec_single_context
+    self._handle_dbapi_exception(
+  File "C:\Users\D&M\Desktop\hardware_store_final\venv\Lib\site-packages\sqlalchemy\engine\base.py", line 2363, in _handle_dbapi_exception
+    raise sqlalchemy_exception.with_traceback(exc_info[2]) from e
+  File "C:\Users\D&M\Desktop\hardware_store_final\venv\Lib\site-packages\sqlalchemy\engine\base.py", line 1967, in _exec_single_context
+    self.dialect.do_execute(
+  File "C:\Users\D&M\Desktop\hardware_store_final\venv\Lib\site-packages\sqlalchemy\engine\default.py", line 952, in do_execute
+    cursor.execute(statement, parameters)
+  File "C:\Users\D&M\Desktop\hardware_store_final\venv\Lib\site-packages\psycopg\cursor.py", line 97, in execute
+    raise ex.with_traceback(None)
+sqlalchemy.exc.IntegrityError: (psycopg.errors.NotNullViolation) значение NULL в столбце "discount_amount" отношения "order" нарушает ограничение NOT NULL
+DETAIL:  Ошибочная строка содержит (420, 2026-05-11 11:29:19.633848, new, admin, 81234567890, warhammer58913@gmail.com, Lgovs, null, null, 1).
+[SQL: INSERT INTO "order" (created_at, status, customer_name, phone, email, address, user_id) VALUES (%(created_at)s::TIMESTAMP WITHOUT TIME ZONE, %(status)s::VARCHAR, %(customer_name)s::VARCHAR, %(phone)s::VARCHAR, %(email)s::VARCHAR, %(address)s::VARCHAR, %(user_id)s::INTEGER) RETURNING "order".id]
+[parameters: {'created_at': datetime.datetime(2026, 5, 11, 11, 29, 19, 633848), 'status': 'new', 'customer_name': 'admin', 'phone': '81234567890', 'email': 'warhammer58913@gmail.com', 'address': 'Lgovs', 'user_id': 1}]
+(Background on this error at: https://sqlalche.me/e/20/gkpj)
+[2026-05-11 14:29:19,638] INFO 127.0.0.1 POST /create :: HTTP 500 -> /create (9.8 ms)
+[2026-05-11 14:32:56,698] INFO 127.0.0.1 POST /auth/logout :: Пользователь admin вышел из системы.
+[2026-05-11 14:32:56,698] INFO 127.0.0.1 POST /auth/logout :: HTTP 302 -> /auth/logout (4.9 ms)
+[2026-05-11 14:33:13,111] WARNING 127.0.0.1 POST /auth/login :: Неуспешная попытка входа для логина anna_morozova
+[2026-05-11 14:33:13,111] INFO 127.0.0.1 POST /auth/login :: HTTP 302 -> /auth/login (5.3 ms)
+[2026-05-11 14:33:21,714] WARNING 127.0.0.1 POST /auth/login :: Неуспешная попытка входа для логина anna_morozova
+[2026-05-11 14:33:21,714] INFO 127.0.0.1 POST /auth/login :: HTTP 302 -> /auth/login (5.6 ms)
+[2026-05-11 14:33:31,229] WARNING 127.0.0.1 POST /auth/login :: Неуспешная попытка входа для логина anna_morozova
+[2026-05-11 14:33:31,229] INFO 127.0.0.1 POST /auth/login :: HTTP 302 -> /auth/login (4.6 ms)
+[2026-05-11 14:34:03,588] WARNING 127.0.0.1 POST /auth/login :: Неуспешная попытка входа для логина anna_morozova
+[2026-05-11 14:34:03,589] INFO 127.0.0.1 POST /auth/login :: HTTP 302 -> /auth/login (5.0 ms)
+[2026-05-11 14:34:12,622] WARNING 127.0.0.1 POST /auth/login :: Неуспешная попытка входа для логина anna_morozova
+[2026-05-11 14:34:12,622] INFO 127.0.0.1 POST /auth/login :: HTTP 302 -> /auth/login (5.5 ms)
+[2026-05-11 14:34:32,607] INFO 127.0.0.1 POST /auth/login :: Пользователь anna.morozova успешно вошёл в систему.
+[2026-05-11 14:34:32,607] INFO 127.0.0.1 POST /auth/login :: HTTP 302 -> /auth/login (277.3 ms)
+[2026-05-11 14:36:28,532] INFO 127.0.0.1 POST /my/orders/401/repeat :: HTTP 302 -> /my/orders/401/repeat (8.0 ms)
+[2026-05-11 14:36:31,403] ERROR 127.0.0.1 POST /create :: Необработанное исключение: (psycopg.errors.NotNullViolation) значение NULL в столбце "discount_amount" отношения "order" нарушает ограничение NOT NULL
+DETAIL:  Ошибочная строка содержит (421, 2026-05-11 11:36:31.402659, new, Анна Морозова, +7 (999) 101-11-11, anna.morozova@example.com, г. Глотов, ул. Садовая, 12, null, null, 101).
+[SQL: INSERT INTO "order" (created_at, status, customer_name, phone, email, address, user_id) VALUES (%(created_at)s::TIMESTAMP WITHOUT TIME ZONE, %(status)s::VARCHAR, %(customer_name)s::VARCHAR, %(phone)s::VARCHAR, %(email)s::VARCHAR, %(address)s::VARCHAR, %(user_id)s::INTEGER) RETURNING "order".id]
+[parameters: {'created_at': datetime.datetime(2026, 5, 11, 11, 36, 31, 402659), 'status': 'new', 'customer_name': 'Анна Морозова', 'phone': '+7 (999) 101-11-11', 'email': 'anna.morozova@example.com', 'address': 'г. Глотов, ул. Садовая, 12', 'user_id': 101}]
+(Background on this error at: https://sqlalche.me/e/20/gkpj)
+Traceback (most recent call last):
+  File "C:\Users\D&M\Desktop\hardware_store_final\venv\Lib\site-packages\sqlalchemy\engine\base.py", line 1967, in _exec_single_context
+    self.dialect.do_execute(
+  File "C:\Users\D&M\Desktop\hardware_store_final\venv\Lib\site-packages\sqlalchemy\engine\default.py", line 952, in do_execute
+    cursor.execute(statement, parameters)
+  File "C:\Users\D&M\Desktop\hardware_store_final\venv\Lib\site-packages\psycopg\cursor.py", line 97, in execute
+    raise ex.with_traceback(None)
+psycopg.errors.NotNullViolation: значение NULL в столбце "discount_amount" отношения "order" нарушает ограничение NOT NULL
+DETAIL:  Ошибочная строка содержит (421, 2026-05-11 11:36:31.402659, new, Анна Морозова, +7 (999) 101-11-11, anna.morozova@example.com, г. Глотов, ул. Садовая, 12, null, null, 101).
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "C:\Users\D&M\Desktop\hardware_store_final\venv\Lib\site-packages\flask\app.py", line 880, in full_dispatch_request
+    rv = self.dispatch_request()
+         ^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\D&M\Desktop\hardware_store_final\venv\Lib\site-packages\flask\app.py", line 865, in dispatch_request
+    return self.ensure_sync(self.view_functions[rule.endpoint])(**view_args)  # type: ignore[no-any-return]
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\D&M\Desktop\hardware_store_final\app\blueprints\orders\routes.py", line 44, in create_order
+    order = create_order_from_items(
+            ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\D&M\Desktop\hardware_store_final\app\services\order_service.py", line 63, in create_order_from_items
+    db.session.flush()
+  File "C:\Users\D&M\Desktop\hardware_store_final\venv\Lib\site-packages\sqlalchemy\orm\scoping.py", line 924, in flush
+    return self._proxied.flush(objects=objects)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\D&M\Desktop\hardware_store_final\venv\Lib\site-packages\sqlalchemy\orm\session.py", line 4331, in flush
+    self._flush(objects)
+  File "C:\Users\D&M\Desktop\hardware_store_final\venv\Lib\site-packages\sqlalchemy\orm\session.py", line 4466, in _flush
+    with util.safe_reraise():
+         ^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\D&M\Desktop\hardware_store_final\venv\Lib\site-packages\sqlalchemy\util\langhelpers.py", line 121, in __exit__
+    raise exc_value.with_traceback(exc_tb)
+  File "C:\Users\D&M\Desktop\hardware_store_final\venv\Lib\site-packages\sqlalchemy\orm\session.py", line 4427, in _flush
+    flush_context.execute()
+  File "C:\Users\D&M\Desktop\hardware_store_final\venv\Lib\site-packages\sqlalchemy\orm\unitofwork.py", line 466, in execute
+    rec.execute(self)
+  File "C:\Users\D&M\Desktop\hardware_store_final\venv\Lib\site-packages\sqlalchemy\orm\unitofwork.py", line 642, in execute
+    util.preloaded.orm_persistence.save_obj(
+  File "C:\Users\D&M\Desktop\hardware_store_final\venv\Lib\site-packages\sqlalchemy\orm\persistence.py", line 93, in save_obj
+    _emit_insert_statements(
+  File "C:\Users\D&M\Desktop\hardware_store_final\venv\Lib\site-packages\sqlalchemy\orm\persistence.py", line 1233, in _emit_insert_statements
+    result = connection.execute(
+             ^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\D&M\Desktop\hardware_store_final\venv\Lib\site-packages\sqlalchemy\engine\base.py", line 1419, in execute
+    return meth(
+           ^^^^^
+  File "C:\Users\D&M\Desktop\hardware_store_final\venv\Lib\site-packages\sqlalchemy\sql\elements.py", line 527, in _execute_on_connection
+    return connection._execute_clauseelement(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\D&M\Desktop\hardware_store_final\venv\Lib\site-packages\sqlalchemy\engine\base.py", line 1641, in _execute_clauseelement
+    ret = self._execute_context(
+          ^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\D&M\Desktop\hardware_store_final\venv\Lib\site-packages\sqlalchemy\engine\base.py", line 1846, in _execute_context
+    return self._exec_single_context(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\D&M\Desktop\hardware_store_final\venv\Lib\site-packages\sqlalchemy\engine\base.py", line 1986, in _exec_single_context
+    self._handle_dbapi_exception(
+  File "C:\Users\D&M\Desktop\hardware_store_final\venv\Lib\site-packages\sqlalchemy\engine\base.py", line 2363, in _handle_dbapi_exception
+    raise sqlalchemy_exception.with_traceback(exc_info[2]) from e
+  File "C:\Users\D&M\Desktop\hardware_store_final\venv\Lib\site-packages\sqlalchemy\engine\base.py", line 1967, in _exec_single_context
+    self.dialect.do_execute(
+  File "C:\Users\D&M\Desktop\hardware_store_final\venv\Lib\site-packages\sqlalchemy\engine\default.py", line 952, in do_execute
+    cursor.execute(statement, parameters)
+  File "C:\Users\D&M\Desktop\hardware_store_final\venv\Lib\site-packages\psycopg\cursor.py", line 97, in execute
+    raise ex.with_traceback(None)
+sqlalchemy.exc.IntegrityError: (psycopg.errors.NotNullViolation) значение NULL в столбце "discount_amount" отношения "order" нарушает ограничение NOT NULL
+DETAIL:  Ошибочная строка содержит (421, 2026-05-11 11:36:31.402659, new, Анна Морозова, +7 (999) 101-11-11, anna.morozova@example.com, г. Глотов, ул. Садовая, 12, null, null, 101).
+[SQL: INSERT INTO "order" (created_at, status, customer_name, phone, email, address, user_id) VALUES (%(created_at)s::TIMESTAMP WITHOUT TIME ZONE, %(status)s::VARCHAR, %(customer_name)s::VARCHAR, %(phone)s::VARCHAR, %(email)s::VARCHAR, %(address)s::VARCHAR, %(user_id)s::INTEGER) RETURNING "order".id]
+[parameters: {'created_at': datetime.datetime(2026, 5, 11, 11, 36, 31, 402659), 'status': 'new', 'customer_name': 'Анна Морозова', 'phone': '+7 (999) 101-11-11', 'email': 'anna.morozova@example.com', 'address': 'г. Глотов, ул. Садовая, 12', 'user_id': 101}]
+(Background on this error at: https://sqlalche.me/e/20/gkpj)
+[2026-05-11 14:36:31,408] INFO 127.0.0.1 POST /create :: HTTP 500 -> /create (11.7 ms)
+[2026-05-11 14:40:07,445] INFO 127.0.0.1 POST /account/profile :: Пользователь anna.morozova обновил профиль.
+[2026-05-11 14:40:07,447] INFO 127.0.0.1 POST /account/profile :: HTTP 302 -> /account/profile (14.1 ms)
+[2026-05-11 14:42:11,968] INFO 127.0.0.1 POST /product/kleyenka/reviews :: Пользователь anna.morozova оставил отзыв на товар #40
+[2026-05-11 14:42:11,968] INFO 127.0.0.1 POST /product/kleyenka/reviews :: HTTP 302 -> /product/kleyenka/reviews (14.1 ms)
+[2026-05-11 14:47:34,239] INFO 127.0.0.1 POST /callback :: Создана заявка на обратный звонок #312 от номера +7 123 456 78 90
+[2026-05-11 14:47:34,239] INFO 127.0.0.1 POST /callback :: HTTP 302 -> /callback (12.1 ms)
+[2026-05-11 14:54:27,809] INFO 127.0.0.1 POST /auth/logout :: Пользователь anna.morozova вышел из системы.
+[2026-05-11 14:54:27,809] INFO 127.0.0.1 POST /auth/logout :: HTTP 302 -> /auth/logout (5.1 ms)
+[2026-05-11 14:54:32,660] INFO 127.0.0.1 POST /auth/login :: Пользователь admin успешно вошёл в систему.
+[2026-05-11 14:54:32,660] INFO 127.0.0.1 POST /auth/login :: HTTP 302 -> /auth/login (91.1 ms)
+[2026-05-11 14:54:46,106] INFO 127.0.0.1 POST /auth/logout :: Пользователь admin вышел из системы.
+[2026-05-11 14:54:46,106] INFO 127.0.0.1 POST /auth/logout :: HTTP 302 -> /auth/logout (3.9 ms)
+[2026-05-11 14:54:54,010] INFO - - - :: Приложение hardware_store инициализировано.
+[2026-05-11 14:54:54,688] INFO - - - :: Приложение hardware_store инициализировано.
+[2026-05-11 14:55:02,192] INFO 127.0.0.1 POST /auth/login :: Пользователь admin успешно вошёл в систему.
+[2026-05-11 14:55:02,193] INFO 127.0.0.1 POST /auth/login :: HTTP 302 -> /auth/login (95.6 ms)
+[2026-05-11 14:55:05,779] INFO 127.0.0.1 POST /cart/remove/9 :: HTTP 302 -> /cart/remove/9 (2.8 ms)
+[2026-05-11 14:55:07,187] INFO 127.0.0.1 POST /cart/remove/7 :: HTTP 302 -> /cart/remove/7 (3.9 ms)
+[2026-05-11 14:55:08,524] INFO 127.0.0.1 POST /cart/remove/41 :: HTTP 302 -> /cart/remove/41 (3.5 ms)
+[2026-05-11 15:07:20,223] INFO 127.0.0.1 POST /admin/products/create :: Сотрудник admin добавил товар #42 (bolty-po-100-shtuk)
+[2026-05-11 15:07:20,224] INFO 127.0.0.1 POST /admin/products/create :: HTTP 302 -> /admin/products/create (892.9 ms)
+[2026-05-11 15:10:56,149] INFO 127.0.0.1 POST /admin/products/42/edit :: Сотрудник admin обновил товар #42
+[2026-05-11 15:10:56,149] INFO 127.0.0.1 POST /admin/products/42/edit :: HTTP 302 -> /admin/products/42/edit?page=1 (29.1 ms)
+[2026-05-11 15:18:32,991] INFO 127.0.0.1 POST /admin/products/42/delete :: Сотрудник admin удалил товар #42
+[2026-05-11 15:18:32,991] INFO 127.0.0.1 POST /admin/products/42/delete :: HTTP 302 -> /admin/products/42/delete?page=1 (28.3 ms)
+[2026-05-11 15:20:03,406] INFO 127.0.0.1 POST /admin/products/category-create :: Сотрудник admin добавил категорию Крепёж (krepezh)
+[2026-05-11 15:20:03,407] INFO 127.0.0.1 POST /admin/products/category-create :: HTTP 302 -> /admin/products/category-create (9.0 ms)
+[2026-05-11 15:26:43,762] INFO 127.0.0.1 POST /admin/orders/415/status :: Сотрудник admin изменил статус заказа #415 с new на confirmed
+[2026-05-11 15:26:43,764] INFO 127.0.0.1 POST /admin/orders/415/status :: MAIL_ENABLED=0, письмо только записано в outbox: Статус заказа ORD-2026-00415: Подтверждён -> i.fomina@example.com
+[2026-05-11 15:26:43,766] INFO 127.0.0.1 POST /admin/orders/415/status :: HTTP 302 -> /admin/orders/415/status (21.0 ms)
+[2026-05-11 15:29:14,116] INFO 127.0.0.1 POST /admin/news/create :: HTTP 200 -> /admin/news/create (7.1 ms)
+[2026-05-11 15:29:21,544] INFO 127.0.0.1 POST /admin/news/create :: Сотрудник admin создал новость #213
+[2026-05-11 15:29:21,544] INFO 127.0.0.1 POST /admin/news/create :: HTTP 302 -> /admin/news/create (7.7 ms)
+[2026-05-11 15:42:56,390] INFO - - - :: Приложение hardware_store инициализировано.
+[2026-05-11 15:43:04,442] INFO - - - :: Приложение hardware_store инициализировано.
+[2026-05-11 15:43:05,125] INFO - - - :: Приложение hardware_store инициализировано.
+[2026-05-11 15:43:15,340] INFO 127.0.0.1 POST /cart/add/41 :: HTTP 302 -> /cart/add/41 (7.5 ms)
+[2026-05-11 15:43:43,648] ERROR 127.0.0.1 POST /create :: Необработанное исключение: (psycopg.errors.NotNullViolation) значение NULL в столбце "discount_amount" отношения "order" нарушает ограничение NOT NULL
+DETAIL:  Ошибочная строка содержит (422, 2026-05-11 12:43:43.646625, new, admin, +7 123 456 78 90, warhammer58913@gmail.com, Котовского 25д, null, null, 1).
+[SQL: INSERT INTO "order" (created_at, status, customer_name, phone, email, address, user_id) VALUES (%(created_at)s::TIMESTAMP WITHOUT TIME ZONE, %(status)s::VARCHAR, %(customer_name)s::VARCHAR, %(phone)s::VARCHAR, %(email)s::VARCHAR, %(address)s::VARCHAR, %(user_id)s::INTEGER) RETURNING "order".id]
+[parameters: {'created_at': datetime.datetime(2026, 5, 11, 12, 43, 43, 646625), 'status': 'new', 'customer_name': 'admin', 'phone': '+7 123 456 78 90', 'email': 'warhammer58913@gmail.com', 'address': 'Котовского 25д', 'user_id': 1}]
+(Background on this error at: https://sqlalche.me/e/20/gkpj)
+Traceback (most recent call last):
+  File "C:\Users\D&M\Desktop\hardware_store_final\venv\Lib\site-packages\sqlalchemy\engine\base.py", line 1967, in _exec_single_context
+    self.dialect.do_execute(
+  File "C:\Users\D&M\Desktop\hardware_store_final\venv\Lib\site-packages\sqlalchemy\engine\default.py", line 952, in do_execute
+    cursor.execute(statement, parameters)
+  File "C:\Users\D&M\Desktop\hardware_store_final\venv\Lib\site-packages\psycopg\cursor.py", line 97, in execute
+    raise ex.with_traceback(None)
+psycopg.errors.NotNullViolation: значение NULL в столбце "discount_amount" отношения "order" нарушает ограничение NOT NULL
+DETAIL:  Ошибочная строка содержит (422, 2026-05-11 12:43:43.646625, new, admin, +7 123 456 78 90, warhammer58913@gmail.com, Котовского 25д, null, null, 1).
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "C:\Users\D&M\Desktop\hardware_store_final\venv\Lib\site-packages\flask\app.py", line 880, in full_dispatch_request
+    rv = self.dispatch_request()
+         ^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\D&M\Desktop\hardware_store_final\venv\Lib\site-packages\flask\app.py", line 865, in dispatch_request
+    return self.ensure_sync(self.view_functions[rule.endpoint])(**view_args)  # type: ignore[no-any-return]
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\D&M\Desktop\hardware_store_final\app\blueprints\orders\routes.py", line 44, in create_order
+    order = create_order_from_items(
+            ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\D&M\Desktop\hardware_store_final\app\services\order_service.py", line 63, in create_order_from_items
+    db.session.flush()
+  File "C:\Users\D&M\Desktop\hardware_store_final\venv\Lib\site-packages\sqlalchemy\orm\scoping.py", line 924, in flush
+    return self._proxied.flush(objects=objects)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\D&M\Desktop\hardware_store_final\venv\Lib\site-packages\sqlalchemy\orm\session.py", line 4331, in flush
+    self._flush(objects)
+  File "C:\Users\D&M\Desktop\hardware_store_final\venv\Lib\site-packages\sqlalchemy\orm\session.py", line 4466, in _flush
+    with util.safe_reraise():
+         ^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\D&M\Desktop\hardware_store_final\venv\Lib\site-packages\sqlalchemy\util\langhelpers.py", line 121, in __exit__
+    raise exc_value.with_traceback(exc_tb)
+  File "C:\Users\D&M\Desktop\hardware_store_final\venv\Lib\site-packages\sqlalchemy\orm\session.py", line 4427, in _flush
+    flush_context.execute()
+  File "C:\Users\D&M\Desktop\hardware_store_final\venv\Lib\site-packages\sqlalchemy\orm\unitofwork.py", line 466, in execute
+    rec.execute(self)
+  File "C:\Users\D&M\Desktop\hardware_store_final\venv\Lib\site-packages\sqlalchemy\orm\unitofwork.py", line 642, in execute
+    util.preloaded.orm_persistence.save_obj(
+  File "C:\Users\D&M\Desktop\hardware_store_final\venv\Lib\site-packages\sqlalchemy\orm\persistence.py", line 93, in save_obj
+    _emit_insert_statements(
+  File "C:\Users\D&M\Desktop\hardware_store_final\venv\Lib\site-packages\sqlalchemy\orm\persistence.py", line 1233, in _emit_insert_statements
+    result = connection.execute(
+             ^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\D&M\Desktop\hardware_store_final\venv\Lib\site-packages\sqlalchemy\engine\base.py", line 1419, in execute
+    return meth(
+           ^^^^^
+  File "C:\Users\D&M\Desktop\hardware_store_final\venv\Lib\site-packages\sqlalchemy\sql\elements.py", line 527, in _execute_on_connection
+    return connection._execute_clauseelement(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\D&M\Desktop\hardware_store_final\venv\Lib\site-packages\sqlalchemy\engine\base.py", line 1641, in _execute_clauseelement
+    ret = self._execute_context(
+          ^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\D&M\Desktop\hardware_store_final\venv\Lib\site-packages\sqlalchemy\engine\base.py", line 1846, in _execute_context
+    return self._exec_single_context(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\D&M\Desktop\hardware_store_final\venv\Lib\site-packages\sqlalchemy\engine\base.py", line 1986, in _exec_single_context
+    self._handle_dbapi_exception(
+  File "C:\Users\D&M\Desktop\hardware_store_final\venv\Lib\site-packages\sqlalchemy\engine\base.py", line 2363, in _handle_dbapi_exception
+    raise sqlalchemy_exception.with_traceback(exc_info[2]) from e
+  File "C:\Users\D&M\Desktop\hardware_store_final\venv\Lib\site-packages\sqlalchemy\engine\base.py", line 1967, in _exec_single_context
+    self.dialect.do_execute(
+  File "C:\Users\D&M\Desktop\hardware_store_final\venv\Lib\site-packages\sqlalchemy\engine\default.py", line 952, in do_execute
+    cursor.execute(statement, parameters)
+  File "C:\Users\D&M\Desktop\hardware_store_final\venv\Lib\site-packages\psycopg\cursor.py", line 97, in execute
+    raise ex.with_traceback(None)
+sqlalchemy.exc.IntegrityError: (psycopg.errors.NotNullViolation) значение NULL в столбце "discount_amount" отношения "order" нарушает ограничение NOT NULL
+DETAIL:  Ошибочная строка содержит (422, 2026-05-11 12:43:43.646625, new, admin, +7 123 456 78 90, warhammer58913@gmail.com, Котовского 25д, null, null, 1).
+[SQL: INSERT INTO "order" (created_at, status, customer_name, phone, email, address, user_id) VALUES (%(created_at)s::TIMESTAMP WITHOUT TIME ZONE, %(status)s::VARCHAR, %(customer_name)s::VARCHAR, %(phone)s::VARCHAR, %(email)s::VARCHAR, %(address)s::VARCHAR, %(user_id)s::INTEGER) RETURNING "order".id]
+[parameters: {'created_at': datetime.datetime(2026, 5, 11, 12, 43, 43, 646625), 'status': 'new', 'customer_name': 'admin', 'phone': '+7 123 456 78 90', 'email': 'warhammer58913@gmail.com', 'address': 'Котовского 25д', 'user_id': 1}]
+(Background on this error at: https://sqlalche.me/e/20/gkpj)
+[2026-05-11 15:43:43,664] INFO 127.0.0.1 POST /create :: HTTP 500 -> /create (25.5 ms)
+[2026-05-11 15:48:08,321] INFO - - - :: Приложение hardware_store инициализировано.
+[2026-05-11 15:48:15,574] INFO - - - :: Приложение hardware_store инициализировано.
+[2026-05-11 15:48:16,252] INFO - - - :: Приложение hardware_store инициализировано.
+[2026-05-11 15:48:23,502] INFO 127.0.0.1 POST /cart/add/41 :: HTTP 302 -> /cart/add/41 (7.6 ms)
+[2026-05-11 15:48:46,142] INFO 127.0.0.1 POST /create :: MAIL_ENABLED=0, письмо только записано в outbox: Ваш заказ ORD-2026-00423 принят -> warhammer58913@gmail.com
+[2026-05-11 15:48:46,147] INFO 127.0.0.1 POST /create :: Создан заказ #423 пользователем admin на сумму 398.00
+[2026-05-11 15:48:46,147] INFO 127.0.0.1 POST /create :: HTTP 302 -> /create (26.8 ms)
+[2026-05-17 21:20:36,291] INFO - - - :: Приложение hardware_store инициализировано.
+[2026-05-17 21:23:00,986] INFO - - - :: Приложение hardware_store инициализировано.
+[2026-05-17 21:26:15,334] INFO - - - :: Приложение hardware_store инициализировано.
+[2026-05-17 21:26:16,977] INFO - - - :: Приложение hardware_store инициализировано.
+[2026-05-17 21:26:24,346] INFO 127.0.0.1 GET /favicon.ico :: HTTP 404 -> /favicon.ico (11.1 ms)
+[2026-05-17 21:26:57,341] INFO - - - :: Приложение hardware_store инициализировано.
+[2026-05-17 21:31:16,087] INFO - - - :: Приложение hardware_store инициализировано.
+[2026-05-17 21:31:16,204] INFO - - - :: База данных инициализирована / обновлена командой init-db.
+[2026-05-17 21:31:35,499] INFO - - - :: Приложение hardware_store инициализировано.
+[2026-05-17 21:31:47,163] INFO - - - :: Приложение hardware_store инициализировано.
+[2026-05-17 21:31:48,771] INFO - - - :: Приложение hardware_store инициализировано.
+[2026-05-17 21:31:51,454] INFO 127.0.0.1 GET /favicon.ico :: HTTP 404 -> /favicon.ico (5.6 ms)
+[2026-05-17 21:33:42,204] INFO - - - :: Приложение hardware_store инициализировано.
+[2026-05-17 21:33:44,243] INFO - - - :: Приложение hardware_store инициализировано.
+[2026-05-17 21:46:00,048] INFO - - - :: Приложение hardware_store инициализировано.
+[2026-05-17 21:46:02,058] INFO - - - :: Приложение hardware_store инициализировано.
+[2026-05-17 21:46:33,578] INFO 127.0.0.1 GET /favicon.ico :: HTTP 404 -> /favicon.ico (4.4 ms)
+[2026-05-17 21:47:11,931] INFO 127.0.0.1 POST /auth/login :: Пользователь admin успешно вошёл в систему.
+[2026-05-17 21:47:11,933] INFO 127.0.0.1 POST /auth/login :: HTTP 302 -> /auth/login (345.5 ms)
+[2026-05-17 21:49:57,314] INFO - - - :: Приложение hardware_store инициализировано.
+[2026-05-17 21:49:59,198] INFO - - - :: Приложение hardware_store инициализировано.
+[2026-05-17 21:54:28,874] INFO 127.0.0.1 POST /admin/orders/415/status :: Сотрудник admin изменил статус заказа #415 с new на done
+[2026-05-17 21:54:28,882] INFO 127.0.0.1 POST /admin/orders/415/status :: MAIL_ENABLED=0, письмо только записано в outbox: Статус заказа ORD-2026-00415: Выполнен -> i.fomina@example.com
+[2026-05-17 21:54:28,883] INFO 127.0.0.1 POST /admin/orders/415/status :: HTTP 302 -> /admin/orders/415/status (110.4 ms)
+[2026-05-17 21:55:19,864] INFO 127.0.0.1 POST /cart/add/40 :: HTTP 302 -> /cart/add/40 (10.1 ms)
+[2026-05-17 21:55:59,473] INFO 127.0.0.1 POST /create :: MAIL_ENABLED=0, письмо только записано в outbox: Ваш заказ ORD-2026-00001 принят -> warhammer58913@gmail.com
+[2026-05-17 21:55:59,490] INFO 127.0.0.1 POST /create :: Создан заказ #1 пользователем admin на сумму 299.00
+[2026-05-17 21:55:59,490] INFO 127.0.0.1 POST /create :: HTTP 302 -> /create (75.1 ms)
+[2026-05-17 21:56:25,563] INFO 127.0.0.1 POST /admin/orders/1/status :: Сотрудник admin изменил статус заказа #1 с new на done
+[2026-05-17 21:56:25,569] INFO 127.0.0.1 POST /admin/orders/1/status :: MAIL_ENABLED=0, письмо только записано в outbox: Статус заказа ORD-2026-00001: Выполнен -> warhammer58913@gmail.com
+[2026-05-17 21:56:25,570] INFO 127.0.0.1 POST /admin/orders/1/status :: HTTP 302 -> /admin/orders/1/status (64.8 ms)
+[2026-05-17 22:01:42,108] INFO - - - :: Приложение hardware_store инициализировано.
+[2026-05-17 22:01:44,041] INFO - - - :: Приложение hardware_store инициализировано.
+[2026-05-17 22:02:02,762] INFO 127.0.0.1 POST /auth/login :: Пользователь admin успешно вошёл в систему.
+[2026-05-17 22:02:02,763] INFO 127.0.0.1 POST /auth/login :: HTTP 302 -> /auth/login (289.1 ms)
+[2026-05-17 22:03:02,119] INFO 127.0.0.1 POST /admin/orders/414/status :: Сотрудник admin изменил статус заказа #414 с processing на done
+[2026-05-17 22:03:02,133] INFO 127.0.0.1 POST /admin/orders/414/status :: MAIL_ENABLED=0, письмо только записано в outbox: Статус заказа ORD-2026-00414: Выполнен -> d.belov@example.com
+[2026-05-17 22:03:02,134] INFO 127.0.0.1 POST /admin/orders/414/status :: HTTP 302 -> /admin/orders/414/status (97.3 ms)
+[2026-06-11 00:58:01,029] INFO - - - :: Приложение hardware_store инициализировано.
+[2026-06-11 00:58:01,960] INFO - - - :: Приложение hardware_store инициализировано.
+[2026-06-11 00:58:10,700] INFO 127.0.0.1 GET /favicon.ico :: HTTP 404 -> /favicon.ico (8.6 ms)
+[2026-06-11 00:58:58,720] INFO 127.0.0.1 GET /favicon.ico :: HTTP 404 -> /favicon.ico (1.2 ms)
+[2026-06-11 01:19:35,189] INFO - - - :: Приложение hardware_store инициализировано.
+[2026-06-11 01:19:36,072] INFO - - - :: Приложение hardware_store инициализировано.
+[2026-06-11 01:19:37,429] INFO 127.0.0.1 GET /favicon.ico :: HTTP 404 -> /favicon.ico (3.4 ms)
+[2026-06-11 01:20:02,558] INFO - - - :: Приложение hardware_store инициализировано.
+[2026-06-11 01:20:02,588] INFO - - - :: База данных инициализирована / обновлена командой init-db.
+[2026-06-11 01:20:12,785] INFO - - - :: Приложение hardware_store инициализировано.
+[2026-06-11 01:20:13,661] INFO - - - :: Приложение hardware_store инициализировано.
+[2026-06-11 01:22:04,877] INFO - - - :: Приложение hardware_store инициализировано.
+[2026-06-11 01:22:05,891] INFO - - - :: Приложение hardware_store инициализировано.
+[2026-06-11 01:26:06,849] INFO 127.0.0.1 GET /favicon.ico :: HTTP 404 -> /favicon.ico (3.5 ms)
+[2026-06-11 08:11:24,102] INFO - - - :: Приложение hardware_store инициализировано.
+[2026-06-11 08:11:27,440] INFO - - - :: Приложение hardware_store инициализировано.
+[2026-06-11 08:11:28,256] INFO 127.0.0.1 GET /favicon.ico :: HTTP 404 -> /favicon.ico (7.8 ms)
+[2026-06-11 09:10:56,564] INFO - - - :: Приложение hardware_store инициализировано.
+[2026-06-11 09:10:58,197] INFO - - - :: Приложение hardware_store инициализировано.
+[2026-06-11 09:11:00,272] INFO 127.0.0.1 GET /favicon.ico :: HTTP 404 -> /favicon.ico (5.1 ms)
+[2026-06-11 09:11:33,393] INFO 127.0.0.1 GET /favicon.ico :: HTTP 404 -> /favicon.ico (1.2 ms)
+[2026-06-11 09:11:55,338] INFO - - - :: Приложение hardware_store инициализировано.
+[2026-06-11 09:11:57,330] INFO - - - :: Приложение hardware_store инициализировано.
+[2026-06-11 09:11:59,119] INFO 127.0.0.1 GET /favicon.ico :: HTTP 404 -> /favicon.ico (5.9 ms)
+[2026-06-11 09:13:02,343] WARNING 127.0.0.1 POST /auth/login :: Неуспешная попытка входа для логина user
+[2026-06-11 09:13:02,344] INFO 127.0.0.1 POST /auth/login :: HTTP 302 -> /auth/login (18.8 ms)
+[2026-06-11 09:15:34,450] INFO 127.0.0.1 POST /cart/add/36 :: HTTP 302 -> /cart/add/36 (5.1 ms)
+[2026-06-11 09:17:33,793] INFO 127.0.0.1 POST /cart/add/20 :: HTTP 302 -> /cart/add/20 (4.7 ms)
+[2026-06-11 09:20:05,528] INFO 127.0.0.1 POST /ai/assistant :: AI-консультант обработал запрос: Посоветуй товар для ухода за садом
+[2026-06-11 09:20:05,530] INFO 127.0.0.1 POST /ai/assistant :: HTTP 200 -> /ai/assistant (54069.6 ms)
+[2026-06-11 09:21:50,642] ERROR 127.0.0.1 POST /create :: Необработанное исключение: (psycopg.errors.UniqueViolation) повторяющееся значение ключа нарушает ограничение уникальности "order_pkey"
+DETAIL:  Ключ "(id)=(1)" уже существует.
+[SQL: INSERT INTO "order" (created_at, status, customer_name, phone, email, address, promo_code, discount_amount, user_id) VALUES (%(created_at)s::TIMESTAMP WITHOUT TIME ZONE, %(status)s::VARCHAR, %(customer_name)s::VARCHAR, %(phone)s::VARCHAR, %(email)s::VARCHAR, %(address)s::VARCHAR, %(promo_code)s::VARCHAR, %(discount_amount)s, %(user_id)s::INTEGER) RETURNING "order".id]
+[parameters: {'created_at': datetime.datetime(2026, 6, 11, 6, 21, 50, 605169), 'status': 'new', 'customer_name': 'Иван', 'phone': '+7 991 2223344', 'email': 'ivan@mail.ru', 'address': 'Г.Льгов', 'promo_code': None, 'discount_amount': Decimal('0.00'), 'user_id': 2}]
+(Background on this error at: https://sqlalche.me/e/20/gkpj)
+Traceback (most recent call last):
+  File "C:\Users\Demetrius\Desktop\hardware_store_final\venv\Lib\site-packages\sqlalchemy\engine\base.py", line 1967, in _exec_single_context
+    self.dialect.do_execute(
+    ~~~~~~~~~~~~~~~~~~~~~~~^
+        cursor, str_statement, effective_parameters, context
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "C:\Users\Demetrius\Desktop\hardware_store_final\venv\Lib\site-packages\sqlalchemy\engine\default.py", line 952, in do_execute
+    cursor.execute(statement, parameters)
+    ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Demetrius\Desktop\hardware_store_final\venv\Lib\site-packages\psycopg\cursor.py", line 97, in execute
+    raise ex.with_traceback(None)
+psycopg.errors.UniqueViolation: повторяющееся значение ключа нарушает ограничение уникальности "order_pkey"
+DETAIL:  Ключ "(id)=(1)" уже существует.
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "C:\Users\Demetrius\Desktop\hardware_store_final\venv\Lib\site-packages\flask\app.py", line 880, in full_dispatch_request
+    rv = self.dispatch_request()
+  File "C:\Users\Demetrius\Desktop\hardware_store_final\venv\Lib\site-packages\flask\app.py", line 865, in dispatch_request
+    return self.ensure_sync(self.view_functions[rule.endpoint])(**view_args)  # type: ignore[no-any-return]
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^
+  File "C:\Users\Demetrius\Desktop\hardware_store_final\app\blueprints\orders\routes.py", line 44, in create_order
+    order = create_order_from_items(
+        items=items,
+    ...<4 lines>...
+        user=acting_user,
+    )
+  File "C:\Users\Demetrius\Desktop\hardware_store_final\app\services\order_service.py", line 65, in create_order_from_items
+    db.session.flush()
+    ~~~~~~~~~~~~~~~~^^
+  File "C:\Users\Demetrius\Desktop\hardware_store_final\venv\Lib\site-packages\sqlalchemy\orm\scoping.py", line 924, in flush
+    return self._proxied.flush(objects=objects)
+           ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "C:\Users\Demetrius\Desktop\hardware_store_final\venv\Lib\site-packages\sqlalchemy\orm\session.py", line 4331, in flush
+    self._flush(objects)
+    ~~~~~~~~~~~^^^^^^^^^
+  File "C:\Users\Demetrius\Desktop\hardware_store_final\venv\Lib\site-packages\sqlalchemy\orm\session.py", line 4466, in _flush
+    with util.safe_reraise():
+         ~~~~~~~~~~~~~~~~~^^
+  File "C:\Users\Demetrius\Desktop\hardware_store_final\venv\Lib\site-packages\sqlalchemy\util\langhelpers.py", line 121, in __exit__
+    raise exc_value.with_traceback(exc_tb)
+  File "C:\Users\Demetrius\Desktop\hardware_store_final\venv\Lib\site-packages\sqlalchemy\orm\session.py", line 4427, in _flush
+    flush_context.execute()
+    ~~~~~~~~~~~~~~~~~~~~~^^
+  File "C:\Users\Demetrius\Desktop\hardware_store_final\venv\Lib\site-packages\sqlalchemy\orm\unitofwork.py", line 466, in execute
+    rec.execute(self)
+    ~~~~~~~~~~~^^^^^^
+  File "C:\Users\Demetrius\Desktop\hardware_store_final\venv\Lib\site-packages\sqlalchemy\orm\unitofwork.py", line 642, in execute
+    util.preloaded.orm_persistence.save_obj(
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^
+        self.mapper,
+        ^^^^^^^^^^^^
+        uow.states_for_mapper_hierarchy(self.mapper, False, False),
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        uow,
+        ^^^^
+    )
+    ^
+  File "C:\Users\Demetrius\Desktop\hardware_store_final\venv\Lib\site-packages\sqlalchemy\orm\persistence.py", line 93, in save_obj
+    _emit_insert_statements(
+    ~~~~~~~~~~~~~~~~~~~~~~~^
+        base_mapper,
+        ^^^^^^^^^^^^
+    ...<3 lines>...
+        insert,
+        ^^^^^^^
+    )
+    ^
+  File "C:\Users\Demetrius\Desktop\hardware_store_final\venv\Lib\site-packages\sqlalchemy\orm\persistence.py", line 1233, in _emit_insert_statements
+    result = connection.execute(
+        statement,
+        params,
+        execution_options=execution_options,
+    )
+  File "C:\Users\Demetrius\Desktop\hardware_store_final\venv\Lib\site-packages\sqlalchemy\engine\base.py", line 1419, in execute
+    return meth(
+        self,
+        distilled_parameters,
+        execution_options or NO_OPTIONS,
+    )
+  File "C:\Users\Demetrius\Desktop\hardware_store_final\venv\Lib\site-packages\sqlalchemy\sql\elements.py", line 527, in _execute_on_connection
+    return connection._execute_clauseelement(
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^
+        self, distilled_params, execution_options
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "C:\Users\Demetrius\Desktop\hardware_store_final\venv\Lib\site-packages\sqlalchemy\engine\base.py", line 1641, in _execute_clauseelement
+    ret = self._execute_context(
+        dialect,
+    ...<8 lines>...
+        cache_hit=cache_hit,
+    )
+  File "C:\Users\Demetrius\Desktop\hardware_store_final\venv\Lib\site-packages\sqlalchemy\engine\base.py", line 1846, in _execute_context
+    return self._exec_single_context(
+           ~~~~~~~~~~~~~~~~~~~~~~~~~^
+        dialect, context, statement, parameters
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "C:\Users\Demetrius\Desktop\hardware_store_final\venv\Lib\site-packages\sqlalchemy\engine\base.py", line 1986, in _exec_single_context
+    self._handle_dbapi_exception(
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~^
+        e, str_statement, effective_parameters, cursor, context
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "C:\Users\Demetrius\Desktop\hardware_store_final\venv\Lib\site-packages\sqlalchemy\engine\base.py", line 2363, in _handle_dbapi_exception
+    raise sqlalchemy_exception.with_traceback(exc_info[2]) from e
+  File "C:\Users\Demetrius\Desktop\hardware_store_final\venv\Lib\site-packages\sqlalchemy\engine\base.py", line 1967, in _exec_single_context
+    self.dialect.do_execute(
+    ~~~~~~~~~~~~~~~~~~~~~~~^
+        cursor, str_statement, effective_parameters, context
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "C:\Users\Demetrius\Desktop\hardware_store_final\venv\Lib\site-packages\sqlalchemy\engine\default.py", line 952, in do_execute
+    cursor.execute(statement, parameters)
+    ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Demetrius\Desktop\hardware_store_final\venv\Lib\site-packages\psycopg\cursor.py", line 97, in execute
+    raise ex.with_traceback(None)
+sqlalchemy.exc.IntegrityError: (psycopg.errors.UniqueViolation) повторяющееся значение ключа нарушает ограничение уникальности "order_pkey"
+DETAIL:  Ключ "(id)=(1)" уже существует.
+[SQL: INSERT INTO "order" (created_at, status, customer_name, phone, email, address, promo_code, discount_amount, user_id) VALUES (%(created_at)s::TIMESTAMP WITHOUT TIME ZONE, %(status)s::VARCHAR, %(customer_name)s::VARCHAR, %(phone)s::VARCHAR, %(email)s::VARCHAR, %(address)s::VARCHAR, %(promo_code)s::VARCHAR, %(discount_amount)s, %(user_id)s::INTEGER) RETURNING "order".id]
+[parameters: {'created_at': datetime.datetime(2026, 6, 11, 6, 21, 50, 605169), 'status': 'new', 'customer_name': 'Иван', 'phone': '+7 991 2223344', 'email': 'ivan@mail.ru', 'address': 'Г.Льгов', 'promo_code': None, 'discount_amount': Decimal('0.00'), 'user_id': 2}]
+(Background on this error at: https://sqlalche.me/e/20/gkpj)
+[2026-06-11 09:21:50,693] INFO 127.0.0.1 POST /create :: HTTP 500 -> /create (429.8 ms)
+[2026-06-11 09:22:56,035] INFO 127.0.0.1 POST /callback :: Создана заявка на обратный звонок #1 от номера +79996663212
+[2026-06-11 09:22:56,036] INFO 127.0.0.1 POST /callback :: HTTP 302 -> /callback (65.4 ms)
+[2026-06-11 09:23:08,949] INFO 127.0.0.1 POST /auth/login :: Пользователь admin успешно вошёл в систему.
+[2026-06-11 09:23:08,950] INFO 127.0.0.1 POST /auth/login :: HTTP 302 -> /auth/login (276.1 ms)
+[2026-06-11 09:25:07,321] ERROR 127.0.0.1 POST /admin/orders/413/status :: Необработанное исключение: (psycopg.errors.UniqueViolation) повторяющееся значение ключа нарушает ограничение уникальности "order_status_history_pkey"
+DETAIL:  Ключ "(id)=(1)" уже существует.
+[SQL: INSERT INTO order_status_history (order_id, old_status, new_status, comment, changed_by_user_id, created_at) VALUES (%(order_id)s::INTEGER, %(old_status)s::VARCHAR, %(new_status)s::VARCHAR, %(comment)s::VARCHAR, %(changed_by_user_id)s::INTEGER, %(created_at)s::TIMESTAMP WITHOUT TIME ZONE) RETURNING order_status_history.id]
+[parameters: {'order_id': 413, 'old_status': 'new', 'new_status': 'processing', 'comment': 'Статус изменён сотрудником.', 'changed_by_user_id': 1, 'created_at': datetime.datetime(2026, 6, 11, 6, 25, 7, 306666)}]
+(Background on this error at: https://sqlalche.me/e/20/gkpj)
+Traceback (most recent call last):
+  File "C:\Users\Demetrius\Desktop\hardware_store_final\venv\Lib\site-packages\sqlalchemy\engine\base.py", line 1967, in _exec_single_context
+    self.dialect.do_execute(
+    ~~~~~~~~~~~~~~~~~~~~~~~^
+        cursor, str_statement, effective_parameters, context
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "C:\Users\Demetrius\Desktop\hardware_store_final\venv\Lib\site-packages\sqlalchemy\engine\default.py", line 952, in do_execute
+    cursor.execute(statement, parameters)
+    ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Demetrius\Desktop\hardware_store_final\venv\Lib\site-packages\psycopg\cursor.py", line 97, in execute
+    raise ex.with_traceback(None)
+psycopg.errors.UniqueViolation: повторяющееся значение ключа нарушает ограничение уникальности "order_status_history_pkey"
+DETAIL:  Ключ "(id)=(1)" уже существует.
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "C:\Users\Demetrius\Desktop\hardware_store_final\venv\Lib\site-packages\flask\app.py", line 880, in full_dispatch_request
+    rv = self.dispatch_request()
+  File "C:\Users\Demetrius\Desktop\hardware_store_final\venv\Lib\site-packages\flask\app.py", line 865, in dispatch_request
+    return self.ensure_sync(self.view_functions[rule.endpoint])(**view_args)  # type: ignore[no-any-return]
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^
+  File "C:\Users\Demetrius\Desktop\hardware_store_final\venv\Lib\site-packages\flask_login\utils.py", line 290, in decorated_view
+    return current_app.ensure_sync(func)(*args, **kwargs)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "C:\Users\Demetrius\Desktop\hardware_store_final\app\utils.py", line 44, in decorated
+    return f(*args, **kwargs)
+  File "C:\Users\Demetrius\Desktop\hardware_store_final\app\blueprints\admin\routes.py", line 651, in order_status
+    db.session.commit()
+    ~~~~~~~~~~~~~~~~~^^
+  File "C:\Users\Demetrius\Desktop\hardware_store_final\venv\Lib\site-packages\sqlalchemy\orm\scoping.py", line 597, in commit
+    return self._proxied.commit()
+           ~~~~~~~~~~~~~~~~~~~~^^
+  File "C:\Users\Demetrius\Desktop\hardware_store_final\venv\Lib\site-packages\sqlalchemy\orm\session.py", line 2030, in commit
+    trans.commit(_to_root=True)
+    ~~~~~~~~~~~~^^^^^^^^^^^^^^^
+  File "<string>", line 2, in commit
+  File "C:\Users\Demetrius\Desktop\hardware_store_final\venv\Lib\site-packages\sqlalchemy\orm\state_changes.py", line 137, in _go
+    ret_value = fn(self, *arg, **kw)
+  File "C:\Users\Demetrius\Desktop\hardware_store_final\venv\Lib\site-packages\sqlalchemy\orm\session.py", line 1311, in commit
+    self._prepare_impl()
+    ~~~~~~~~~~~~~~~~~~^^
+  File "<string>", line 2, in _prepare_impl
+  File "C:\Users\Demetrius\Desktop\hardware_store_final\venv\Lib\site-packages\sqlalchemy\orm\state_changes.py", line 137, in _go
+    ret_value = fn(self, *arg, **kw)
+  File "C:\Users\Demetrius\Desktop\hardware_store_final\venv\Lib\site-packages\sqlalchemy\orm\session.py", line 1286, in _prepare_impl
+    self.session.flush()
+    ~~~~~~~~~~~~~~~~~~^^
+  File "C:\Users\Demetrius\Desktop\hardware_store_final\venv\Lib\site-packages\sqlalchemy\orm\session.py", line 4331, in flush
+    self._flush(objects)
+    ~~~~~~~~~~~^^^^^^^^^
+  File "C:\Users\Demetrius\Desktop\hardware_store_final\venv\Lib\site-packages\sqlalchemy\orm\session.py", line 4466, in _flush
+    with util.safe_reraise():
+         ~~~~~~~~~~~~~~~~~^^
+  File "C:\Users\Demetrius\Desktop\hardware_store_final\venv\Lib\site-packages\sqlalchemy\util\langhelpers.py", line 121, in __exit__
+    raise exc_value.with_traceback(exc_tb)
+  File "C:\Users\Demetrius\Desktop\hardware_store_final\venv\Lib\site-packages\sqlalchemy\orm\session.py", line 4427, in _flush
+    flush_context.execute()
+    ~~~~~~~~~~~~~~~~~~~~~^^
+  File "C:\Users\Demetrius\Desktop\hardware_store_final\venv\Lib\site-packages\sqlalchemy\orm\unitofwork.py", line 466, in execute
+    rec.execute(self)
+    ~~~~~~~~~~~^^^^^^
+  File "C:\Users\Demetrius\Desktop\hardware_store_final\venv\Lib\site-packages\sqlalchemy\orm\unitofwork.py", line 642, in execute
+    util.preloaded.orm_persistence.save_obj(
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^
+        self.mapper,
+        ^^^^^^^^^^^^
+        uow.states_for_mapper_hierarchy(self.mapper, False, False),
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        uow,
+        ^^^^
+    )
+    ^
+  File "C:\Users\Demetrius\Desktop\hardware_store_final\venv\Lib\site-packages\sqlalchemy\orm\persistence.py", line 93, in save_obj
+    _emit_insert_statements(
+    ~~~~~~~~~~~~~~~~~~~~~~~^
+        base_mapper,
+        ^^^^^^^^^^^^
+    ...<3 lines>...
+        insert,
+        ^^^^^^^
+    )
+    ^
+  File "C:\Users\Demetrius\Desktop\hardware_store_final\venv\Lib\site-packages\sqlalchemy\orm\persistence.py", line 1233, in _emit_insert_statements
+    result = connection.execute(
+        statement,
+        params,
+        execution_options=execution_options,
+    )
+  File "C:\Users\Demetrius\Desktop\hardware_store_final\venv\Lib\site-packages\sqlalchemy\engine\base.py", line 1419, in execute
+    return meth(
+        self,
+        distilled_parameters,
+        execution_options or NO_OPTIONS,
+    )
+  File "C:\Users\Demetrius\Desktop\hardware_store_final\venv\Lib\site-packages\sqlalchemy\sql\elements.py", line 527, in _execute_on_connection
+    return connection._execute_clauseelement(
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^
+        self, distilled_params, execution_options
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "C:\Users\Demetrius\Desktop\hardware_store_final\venv\Lib\site-packages\sqlalchemy\engine\base.py", line 1641, in _execute_clauseelement
+    ret = self._execute_context(
+        dialect,
+    ...<8 lines>...
+        cache_hit=cache_hit,
+    )
+  File "C:\Users\Demetrius\Desktop\hardware_store_final\venv\Lib\site-packages\sqlalchemy\engine\base.py", line 1846, in _execute_context
+    return self._exec_single_context(
+           ~~~~~~~~~~~~~~~~~~~~~~~~~^
+        dialect, context, statement, parameters
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "C:\Users\Demetrius\Desktop\hardware_store_final\venv\Lib\site-packages\sqlalchemy\engine\base.py", line 1986, in _exec_single_context
+    self._handle_dbapi_exception(
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~^
+        e, str_statement, effective_parameters, cursor, context
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "C:\Users\Demetrius\Desktop\hardware_store_final\venv\Lib\site-packages\sqlalchemy\engine\base.py", line 2363, in _handle_dbapi_exception
+    raise sqlalchemy_exception.with_traceback(exc_info[2]) from e
+  File "C:\Users\Demetrius\Desktop\hardware_store_final\venv\Lib\site-packages\sqlalchemy\engine\base.py", line 1967, in _exec_single_context
+    self.dialect.do_execute(
+    ~~~~~~~~~~~~~~~~~~~~~~~^
+        cursor, str_statement, effective_parameters, context
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "C:\Users\Demetrius\Desktop\hardware_store_final\venv\Lib\site-packages\sqlalchemy\engine\default.py", line 952, in do_execute
+    cursor.execute(statement, parameters)
+    ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Demetrius\Desktop\hardware_store_final\venv\Lib\site-packages\psycopg\cursor.py", line 97, in execute
+    raise ex.with_traceback(None)
+sqlalchemy.exc.IntegrityError: (psycopg.errors.UniqueViolation) повторяющееся значение ключа нарушает ограничение уникальности "order_status_history_pkey"
+DETAIL:  Ключ "(id)=(1)" уже существует.
+[SQL: INSERT INTO order_status_history (order_id, old_status, new_status, comment, changed_by_user_id, created_at) VALUES (%(order_id)s::INTEGER, %(old_status)s::VARCHAR, %(new_status)s::VARCHAR, %(comment)s::VARCHAR, %(changed_by_user_id)s::INTEGER, %(created_at)s::TIMESTAMP WITHOUT TIME ZONE) RETURNING order_status_history.id]
+[parameters: {'order_id': 413, 'old_status': 'new', 'new_status': 'processing', 'comment': 'Статус изменён сотрудником.', 'changed_by_user_id': 1, 'created_at': datetime.datetime(2026, 6, 11, 6, 25, 7, 306666)}]
+(Background on this error at: https://sqlalche.me/e/20/gkpj)
+[2026-06-11 09:25:07,343] INFO 127.0.0.1 POST /admin/orders/413/status :: HTTP 500 -> /admin/orders/413/status (104.9 ms)
+[2026-06-14 10:07:51,244] INFO - - - :: Приложение hardware_store инициализировано.
+[2026-06-14 10:07:51,851] INFO - - - :: Приложение hardware_store инициализировано.
+[2026-06-14 10:17:09,182] INFO - - - :: Приложение hardware_store инициализировано.
+[2026-06-14 10:17:09,759] INFO - - - :: Приложение hardware_store инициализировано.
+[2026-06-14 10:17:48,847] INFO - - - :: Приложение hardware_store инициализировано.
+[2026-06-14 10:17:49,562] INFO - - - :: Приложение hardware_store инициализировано.
+[2026-06-14 10:28:50,812] INFO 127.0.0.1 POST /callback :: Создана заявка на обратный звонок #313 от номера +7 123 234 56 43
+[2026-06-14 10:28:50,812] INFO 127.0.0.1 POST /callback :: HTTP 302 -> /callback (12.3 ms)
+[2026-06-14 10:57:44,248] INFO - - - :: Приложение hardware_store инициализировано.
+[2026-06-14 10:57:44,916] INFO - - - :: Приложение hardware_store инициализировано.
+[2026-06-14 12:46:32,696] INFO 127.0.0.1 POST /admin/news/213/delete :: Новость #213 удалена.
+[2026-06-14 12:46:32,696] INFO 127.0.0.1 POST /admin/news/213/delete :: HTTP 302 -> /admin/news/213/delete?page=1 (19.6 ms)
+[2026-06-14 12:48:00,537] INFO 127.0.0.1 POST /cart/add/41 :: HTTP 302 -> /cart/add/41 (6.2 ms)
+[2026-06-14 12:48:14,495] INFO 127.0.0.1 POST /create :: MAIL_ENABLED=0, письмо только записано в outbox: Ваш заказ ORD-2026-00425 принят -> warhammer58913@gmail.com
+[2026-06-14 12:48:14,501] INFO 127.0.0.1 POST /create :: Создан заказ #425 пользователем admin на сумму 199.00
+[2026-06-14 12:48:14,501] INFO 127.0.0.1 POST /create :: HTTP 302 -> /create (76.2 ms)
+[2026-06-14 13:46:06,729] INFO - - - :: Добавлена колонка order.promo_code для совместимости со старой БД.
+[2026-06-14 13:46:06,737] INFO - - - :: Добавлена колонка order.discount_amount для совместимости со старой БД.
+[2026-06-14 13:46:06,738] INFO - - - :: Приложение hardware_store инициализировано.
+[2026-06-14 13:46:07,496] INFO - - - :: Приложение hardware_store инициализировано.
+[2026-06-14 13:47:24,901] INFO - - - :: Приложение hardware_store инициализировано.
+[2026-06-14 13:47:25,596] INFO - - - :: Приложение hardware_store инициализировано.

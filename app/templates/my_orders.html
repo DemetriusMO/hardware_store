@@ -1,0 +1,53 @@
+{% extends "base.html" %}
+{% block title %}Мои заказы{% endblock %}
+
+{% block content %}
+<h1 class="section-title mb-4">Мои заказы</h1>
+
+<div class="surface p-3">
+  {% if not orders.items %}
+    <div class="text-muted">У вас пока нет заказов.</div>
+  {% else %}
+    <div class="d-flex justify-content-between align-items-center mb-3">
+      <div class="text-muted">Всего заказов: {{ orders.total }}</div>
+      {% if orders.pages > 1 %}<div class="text-muted small">Страница {{ orders.page }} из {{ orders.pages }}</div>{% endif %}
+    </div>
+    <div class="order-cards">
+      {% for o in orders.items %}
+        <div class="order-card">
+          <a href="{{ url_for('orders.my_order_detail', order_id=o.id) }}" class="d-block">
+            <div class="order-card-top">
+              <div class="order-id">{{ o.display_number }}</div>
+              <div class="order-date text-muted">{{ o.created_at.strftime('%d.%m.%Y %H:%M') if o.created_at else '' }}</div>
+            </div>
+
+            <div class="order-card-mid">
+              <div class="order-sum"><span class="text-muted">Сумма:</span> <strong>{{ o.total_amount()|money }} ₽</strong></div>
+              <div class="order-status"><span class="status-badge {{ o.status_badge_class }}">{{ o.status_label }}</span></div>
+            </div>
+
+            <div class="order-card-bottom text-muted">{{ o.customer_name }} • нажмите, чтобы открыть детали</div>
+          </a>
+
+          <div class="admin-actions mt-3 justify-content-start">
+            <form method="post" action="{{ url_for('orders.my_order_repeat', order_id=o.id) }}">
+              <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+              <button class="pill-btn pill-secondary" type="submit">Повторить заказ</button>
+            </form>
+            {% if o.can_customer_cancel %}
+              <form method="post" action="{{ url_for('orders.my_order_cancel', order_id=o.id) }}" onsubmit="return confirm('Отменить заказ?');">
+                <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                <button class="pill-btn pill-danger" type="submit">Отменить</button>
+              </form>
+            {% endif %}
+          </div>
+        </div>
+      {% endfor %}
+    </div>
+
+    {% with pagination=orders %}
+      {% include 'includes/_pagination.html' %}
+    {% endwith %}
+  {% endif %}
+</div>
+{% endblock %}

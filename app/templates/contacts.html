@@ -1,0 +1,77 @@
+{% extends "base.html" %}
+{% block title %}Контакты — Хоз.Магазин{% endblock %}
+
+{% block content %}
+<h1 class="section-title mb-3">Контакты</h1>
+
+<div class="row g-3">
+  <div class="col-lg-7">
+    <div class="surface p-3">
+      <h5 class="mb-2">Мы на карте</h5>
+      <div class="ratio ratio-16x9 rounded overflow-hidden">
+        <iframe
+          src="https://yandex.ru/map-widget/v1/?ll={{ store_lon|urlencode }}%2C{{ store_lat|urlencode }}&z=16&pt={{ store_lon|urlencode }}%2C{{ store_lat|urlencode }},pm2rdm"
+          frameborder="0"
+          allowfullscreen="true"
+        ></iframe>
+      </div>
+
+      <div class="mt-3 text-muted small">
+        Если карта не отображается, попробуйте открыть сайт без блокировщиков скриптов/iframe.
+      </div>
+    </div>
+  </div>
+
+  <div class="col-lg-5">
+    <div class="surface p-3 mb-3">
+      <h5 class="mb-2">Связаться с нами</h5>
+
+      <div class="d-flex flex-column gap-2">
+        <div>
+          <div class="text-muted small">Телефон</div>
+          <div class="fw-semibold">
+            <a href="tel:{{ store_phone|replace(' ', '')|replace('(', '')|replace(')', '')|replace('-', '') }}">{{ store_phone }}</a>
+          </div>
+        </div>
+
+        <div>
+          <div class="text-muted small">Группа ВКонтакте</div>
+          <div class="fw-semibold">
+            <a href="{{ store_vk_url }}" target="_blank" rel="noopener">Открыть сообщество</a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="surface p-3">
+      <h5 class="mb-2">Обратный звонок</h5>
+      <p class="text-muted small mb-3">Оставьте заявку — мы перезвоним.</p>
+
+      <form method="post" action="{{ url_for('main.callback') }}">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+        <div class="mb-2">
+          <label class="form-label">Имя (необязательно)</label>
+          <input class="form-control" type="text" name="name" placeholder="Как к вам обращаться">
+        </div>
+
+        <div class="mb-2">
+          <label class="form-label">Телефон *</label>
+          <input class="form-control" type="tel" name="phone" required placeholder="+7...">
+        </div>
+
+        <div class="mb-2">
+          <label class="form-label">Удобное время (необязательно)</label>
+          <input class="form-control" type="text" name="preferred_time" placeholder="Например: сегодня после 18:00">
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label">Комментарий (необязательно)</label>
+          <textarea class="form-control" name="comment" rows="3" placeholder="Что уточнить перед звонком?"></textarea>
+        </div>
+
+        <button class="btn btn-primary w-100" type="submit">Отправить заявку</button>
+      </form>
+    </div>
+  </div>
+</div>
+{% endblock %}

@@ -1,0 +1,128 @@
+{% extends "base.html" %}
+{% block title %}Редактирование товара{% endblock %}
+
+{% block content %}
+<h1 class="section-title mb-4">Редактирование товара</h1>
+
+<div class="row g-3">
+  <div class="col-lg-8">
+    <div class="surface p-3">
+      <form method="post" enctype="multipart/form-data">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+
+        <div class="mb-2">
+          <label class="form-label">Название</label>
+          <input id="nameInput" name="name" class="form-control" required value="{{ product.name }}">
+        </div>
+
+        <div class="mb-2">
+          <label class="form-label">URL-идентификатор товара</label>
+          <input id="slugInput" name="slug" class="form-control" required value="{{ product.slug }}">
+          <div class="form-text text-muted">
+            Используется в адресе страницы товара. Только латинские буквы, цифры и дефисы.
+            Генерируется автоматически из названия (можно исправить вручную).
+          </div>
+        </div>
+
+        <div class="mb-2">
+          <label class="form-label">Категория</label>
+          <select name="category_id" class="form-select" required>
+            {% for c in categories %}
+              <option value="{{ c.id }}" {% if c.id == product.category_id %}selected{% endif %}>{{ c.name }}</option>
+            {% endfor %}
+          </select>
+        </div>
+
+        <div class="row g-2">
+          <div class="col-md-6">
+            <label class="form-label">Цена</label>
+            <input name="price" type="number" step="0.01" class="form-control" required value="{{ product.price|money }}">
+          </div>
+          <div class="col-md-6">
+            <label class="form-label">Остаток</label>
+            <input name="stock" type="number" class="form-control" value="{{ product.stock }}">
+          </div>
+        </div>
+
+        <div class="mt-2">
+          <label class="form-label">Описание</label>
+          <textarea name="description" class="form-control" rows="4">{{ product.description or '' }}</textarea>
+        </div>
+
+        <div class="mt-3">
+          <label class="form-label">Заменить изображение</label>
+          <input id="imageInput" name="image" type="file" class="form-control">
+          <div class="form-text text-muted">Новая картинка автоматически проверяется, уменьшается и сохраняется в безопасном формате без лишнего веса.</div>
+          {% if product.image_url %}
+            <div class="form-check mt-2">
+              <input class="form-check-input" type="checkbox" value="1" id="removeImageCheck" name="remove_image">
+              <label class="form-check-label" for="removeImageCheck">Удалить текущее изображение</label>
+            </div>
+          {% endif %}
+        </div>
+
+        <div class="d-flex gap-2 mt-3">
+          <button class="btn btn-primary" type="submit">Сохранить</button>
+          <a class="btn btn-outline-secondary" href="{{ url_for('admin.products', page=request.args.get('page') or None) }}">Назад</a>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div class="col-lg-4">
+    <div class="surface p-3">
+      <h6 class="mb-2">Текущее изображение</h6>
+      <img id="previewImage" src="{{ product.display_image_url }}" alt="Изображение товара" class="img-fluid rounded" style="border:1px solid var(--border);">
+    </div>
+  </div>
+</div>
+
+<script>
+(function () {
+  const nameEl = document.getElementById("nameInput");
+  const slugEl = document.getElementById("slugInput");
+  if (!nameEl || !slugEl) return;
+
+  slugEl.dataset.manual = "0";
+  slugEl.addEventListener("input", () => { slugEl.dataset.manual = "1"; });
+
+  const map = {
+    "а":"a","б":"b","в":"v","г":"g","д":"d","е":"e","ё":"e","ж":"zh","з":"z","и":"i","й":"y",
+    "к":"k","л":"l","м":"m","н":"n","о":"o","п":"p","р":"r","с":"s","т":"t","у":"u","ф":"f",
+    "х":"h","ц":"c","ч":"ch","ш":"sh","щ":"sch","ъ":"","ы":"y","ь":"","э":"e","ю":"yu","я":"ya"
+  };
+
+  function slugify(text) {
+    if (!text) return "";
+    text = text.toString().trim().toLowerCase();
+    let out = "";
+    for (const ch of text) out += map[ch] ?? ch;
+    out = out.replace(/[^a-z0-9\s-]/g, "");
+    out = out.replace(/\s+/g, "-").replace(/-+/g, "-").replace(/^-|-$/g, "");
+    return out;
+  }
+
+  function maybeGenerate() {
+    const manual = slugEl.dataset.manual === "1";
+    if (manual && slugEl.value.trim() !== "") return;
+    slugEl.value = slugify(nameEl.value);
+  }
+
+  nameEl.addEventListener("input", maybeGenerate);
+})();
+
+
+(function () {
+  const input = document.getElementById("imageInput");
+  const preview = document.getElementById("previewImage");
+  if (!input || !preview) return;
+  input.addEventListener("change", () => {
+    const file = input.files && input.files[0];
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = (e) => { preview.src = e.target.result; };
+    reader.readAsDataURL(file);
+  });
+})();
+</script>
+{% endblock %}

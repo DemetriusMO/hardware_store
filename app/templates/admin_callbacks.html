@@ -1,0 +1,106 @@
+{% extends "base.html" %}
+{% block title %}Заявки на звонок — Админка{% endblock %}
+
+{% block content %}
+<h1 class="section-title mb-4">Заявки на обратный звонок</h1>
+
+<div class="surface p-3 mb-3">
+  <form method="get" class="row g-2 align-items-end">
+    <div class="col-md-3">
+      <label class="form-label">Поиск</label>
+      <input class="form-control" name="q" value="{{ q or '' }}" placeholder="Телефон, имя, комментарий">
+    </div>
+    <div class="col-md-3">
+      <label class="form-label">Статус</label>
+      <select class="form-select" name="status">
+        <option value="" {% if not status %}selected{% endif %}>Все</option>
+        <option value="new" {% if status == 'new' %}selected{% endif %}>Новые</option>
+        <option value="processed" {% if status == 'processed' %}selected{% endif %}>Обработанные</option>
+        <option value="canceled" {% if status == 'canceled' %}selected{% endif %}>Отменённые</option>
+      </select>
+    </div>
+    <div class="col-md-2">
+      <label class="form-label">Дата от</label>
+      <input type="date" name="date_from" class="form-control" value="{{ date_from or '' }}">
+    </div>
+    <div class="col-md-2">
+      <label class="form-label">Дата до</label>
+      <input type="date" name="date_to" class="form-control" value="{{ date_to or '' }}">
+    </div>
+    <div class="col-md-2 d-flex gap-2">
+      <button class="btn btn-primary w-100" type="submit">Применить</button>
+      <a class="btn btn-outline-secondary" href="{{ url_for('admin.callbacks_list') }}">Сброс</a>
+    </div>
+  </form>
+</div>
+
+<div class="surface p-3">
+  {% if not items.items %}
+    <p class="text-muted mb-0">Заявок пока нет.</p>
+  {% else %}
+    <div class="d-flex justify-content-between align-items-center mb-3">
+      <div class="text-muted">Всего: {{ items.total }}</div>
+      {% if items.pages > 1 %}<div class="text-muted small">Страница {{ items.page }} из {{ items.pages }}</div>{% endif %}
+    </div>
+    <div class="table-responsive">
+      <table class="table align-middle mb-0">
+        <thead>
+          <tr>
+            <th style="width: 90px;">ID</th>
+            <th>Контакты</th>
+            <th style="width: 220px;">Комментарий</th>
+            <th style="width: 170px;">Статус</th>
+            <th style="width: 180px;">Дата</th>
+            <th style="width: 260px;" class="text-end">Действия</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for r in items.items %}
+          <tr>
+            <td>#{{ r.id }}</td>
+            <td>
+              <div class="fw-semibold">{{ r.phone }}</div>
+              <div class="text-muted small">
+                {% if r.name %}{{ r.name }}{% endif %}
+                {% if r.preferred_time %}{% if r.name %} • {% endif %}{{ r.preferred_time }}{% endif %}
+              </div>
+            </td>
+            <td class="text-muted">{{ r.comment or '—' }}</td>
+            <td>
+              {% if r.status == 'new' %}
+                <span class="badge text-bg-primary">Новая</span>
+              {% elif r.status == 'processed' %}
+                <span class="badge text-bg-success">Обработана</span>
+              {% else %}
+                <span class="badge text-bg-secondary">Отменена</span>
+              {% endif %}
+            </td>
+            <td class="text-muted">{{ r.created_at.strftime('%d.%m.%Y %H:%M') if r.created_at else '' }}</td>
+            <td class="text-end">
+              <form class="d-inline" method="post" action="{{ url_for('admin.callbacks_status', req_id=r.id, status=status or None, q=q or None, date_from=date_from or None, date_to=date_to or None, page=items.page) }}">
+                <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                <div class="input-group input-group-sm">
+                  <select class="form-select" name="status">
+                    <option value="new" {% if r.status == 'new' %}selected{% endif %}>Новая</option>
+                    <option value="processed" {% if r.status == 'processed' %}selected{% endif %}>Обработана</option>
+                    <option value="canceled" {% if r.status == 'canceled' %}selected{% endif %}>Отменена</option>
+                  </select>
+                  <button class="btn btn-outline-primary" type="submit" title="Сохранить"><i class="bi bi-check2"></i></button>
+                </div>
+              </form>
+              <form class="d-inline" method="post" action="{{ url_for('admin.callbacks_delete', req_id=r.id, status=status or None, q=q or None, date_from=date_from or None, date_to=date_to or None, page=items.page) }}" onsubmit="return confirm('Удалить заявку?');">
+                <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                <button class="btn btn-sm btn-outline-danger" type="submit" title="Удалить"><i class="bi bi-trash"></i></button>
+              </form>
+            </td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+    {% with pagination=items %}
+      {% include 'includes/_pagination.html' %}
+    {% endwith %}
+  {% endif %}
+</div>
+{% endblock %}

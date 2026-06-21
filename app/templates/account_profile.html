@@ -1,0 +1,53 @@
+{% extends "base.html" %}
+{% block title %}Профиль{% endblock %}
+
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-3">
+  <h1 class="section-title mb-0">Профиль</h1>
+  <a class="btn btn-outline-secondary" href="{{ url_for('account.dashboard') }}">Назад</a>
+</div>
+
+<div class="row g-3">
+  <div class="col-lg-7">
+    <div class="surface p-3">
+      <form method="post">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+
+        <div class="mb-3">
+          <label class="form-label">ФИО</label>
+          <input class="form-control" name="full_name" value="{{ current_user.full_name or '' }}" placeholder="Иванов Иван Иванович">
+          <div class="form-text text-muted">Можно оставить пустым, но лучше заполнить для быстрого оформления заказов.</div>
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label">Email</label>
+          <input class="form-control" type="email" name="email" value="{{ current_user.email or '' }}" placeholder="you@example.com">
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label">Телефон</label>
+          <input class="form-control" name="phone" value="{{ current_user.phone or '' }}" placeholder="+7...">
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label">Адрес по умолчанию</label>
+          <textarea class="form-control" name="default_address" rows="4" placeholder="Город, улица, дом, квартира">{{ current_user.default_address or '' }}</textarea>
+        </div>
+
+        <button class="btn btn-primary" type="submit">Сохранить изменения</button>
+      </form>
+    </div>
+  </div>
+
+  <div class="col-lg-5">
+    <div class="surface p-3 h-100">
+      <h5 class="mb-3">Что это даёт</h5>
+      <ul class="text-muted mb-0">
+        <li>имя, телефон, email и адрес автоматически подставляются в оформление заказа;</li>
+        <li>мы сможем присылать письма о заказах, если укажете email;</li>
+        <li>история заказов и отзывы будут выглядеть аккуратнее.</li>
+      </ul>
+    </div>
+  </div>
+</div>
+{% endblock %}

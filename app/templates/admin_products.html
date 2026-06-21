@@ -1,0 +1,207 @@
+{% extends "base.html" %}
+{% block title %}Товары — Админка{% endblock %}
+
+{% block content %}
+<h1 class="section-title mb-4">Товары</h1>
+
+<div class="row g-3">
+  <div class="col-lg-5">
+    <div class="surface p-3 mb-3">
+      <h5 class="mb-3">Добавить товар</h5>
+
+      <form method="post" action="{{ url_for('admin.product_create') }}" enctype="multipart/form-data">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+        <div class="mb-2">
+          <label class="form-label">Название</label>
+          <input id="nameInput" name="name" class="form-control" required>
+        </div>
+
+        <div class="mb-2">
+          <label class="form-label">URL-идентификатор товара</label>
+          <input id="slugInput" name="slug" class="form-control" required>
+          <div class="form-text text-muted">Используется в адресе страницы товара.</div>
+        </div>
+
+        <div class="mb-2">
+          <label class="form-label">Категория</label>
+          <select name="category_id" class="form-select" required>
+            <option value="">— выберите —</option>
+            {% for c in categories %}
+              <option value="{{ c.id }}">{{ c.name }}</option>
+            {% endfor %}
+          </select>
+        </div>
+
+        <div class="row g-2">
+          <div class="col-md-6">
+            <label class="form-label">Цена</label>
+            <input name="price" type="number" step="0.01" class="form-control" required>
+          </div>
+          <div class="col-md-6">
+            <label class="form-label">Остаток</label>
+            <input name="stock" type="number" class="form-control" value="0">
+          </div>
+        </div>
+
+        <div class="mt-2">
+          <label class="form-label">Описание</label>
+          <textarea name="description" class="form-control" rows="3"></textarea>
+        </div>
+
+        <div class="mt-2">
+          <label class="form-label">Картинка</label>
+          <input name="image" type="file" class="form-control">
+        </div>
+
+        <button class="btn btn-primary w-100 mt-3" type="submit">Добавить товар</button>
+      </form>
+    </div>
+
+    <div class="surface p-3">
+      <h5 class="mb-3">Добавить категорию</h5>
+
+      <form method="post" action="{{ url_for('admin.category_create') }}">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+        <div class="mb-2">
+          <label class="form-label">Название категории</label>
+          <input name="cat_name" class="form-control" placeholder="Напр. Крепёж" required>
+        </div>
+
+        <div class="mb-2">
+          <label class="form-label">URL-идентификатор категории</label>
+          <input name="cat_slug" class="form-control" placeholder="naprimer-krepezh" required>
+        </div>
+
+        <button class="btn btn-outline-secondary w-100" type="submit">Добавить категорию</button>
+      </form>
+    </div>
+  </div>
+
+  <div class="col-lg-7">
+    <div class="surface p-3">
+      <div class="d-flex justify-content-between align-items-center mb-3 flex-wrap gap-2">
+        <h5 class="mb-0">Список товаров</h5>
+        <span class="text-muted">Всего: {{ products.total }}</span>
+      </div>
+
+      <form method="get" class="row g-2 align-items-end mb-3">
+        <div class="col-md-6">
+          <label class="form-label">Поиск</label>
+          <input class="form-control" name="q" value="{{ q or '' }}" placeholder="Название, ccылка, описание">
+        </div>
+        <div class="col-md-3">
+          <label class="form-label">Категория</label>
+          <select name="category_id" class="form-select">
+            <option value="">Все</option>
+            {% for c in categories %}
+              <option value="{{ c.id }}" {% if category_filter == c.id %}selected{% endif %}>{{ c.name }}</option>
+            {% endfor %}
+          </select>
+        </div>
+        <div class="col-md-2">
+          <label class="form-label">Остаток</label>
+          <select name="stock_status" class="form-select">
+            <option value="">Любой</option>
+            <option value="in_stock" {% if stock_filter == 'in_stock' %}selected{% endif %}>В наличии</option>
+            <option value="low_stock" {% if stock_filter == 'low_stock' %}selected{% endif %}>Мало</option>
+            <option value="out_of_stock" {% if stock_filter == 'out_of_stock' %}selected{% endif %}>Нет</option>
+          </select>
+        </div>
+        <div class="col-md-2">
+          <label class="form-label">Изображение</label>
+          <select name="image_status" class="form-select">
+            <option value="">Любое</option>
+            <option value="with_image" {% if image_filter == 'with_image' %}selected{% endif %}>Есть</option>
+            <option value="without_image" {% if image_filter == 'without_image' %}selected{% endif %}>Нет</option>
+          </select>
+        </div>
+        <div class="col-md-2 d-flex gap-2">
+          <button class="btn btn-primary w-100">OK</button>
+          <a class="btn btn-outline-secondary" href="{{ url_for('admin.products') }}">×</a>
+        </div>
+      </form>
+
+      <div class="table-responsive">
+        <table class="table align-middle mb-0">
+          <thead>
+            <tr>
+              <th style="width:70px;">ID</th>
+              <th>Название</th>
+              <th style="width:140px;">Цена</th>
+              <th style="width:120px;">Остаток</th>
+              <th class="text-end" style="width:220px;">Действия</th>
+            </tr>
+          </thead>
+          <tbody>
+          {% for p in products.items %}
+            <tr>
+              <td class="fw-semibold">{{ p.id }}</td>
+              <td>
+                <div class="admin-prod">
+                  <img class="admin-thumb" src="{{ p.display_image_url }}" alt="{{ p.name }}">
+                  <div>
+                    <div class="admin-prod-title">{{ p.name }}</div>
+                    <div class="admin-prod-sub">{{ p.category.name if p.category else 'Без категории' }}</div>
+                  </div>
+                </div>
+              </td>
+              <td class="fw-semibold">{{ p.price|money }} ₽</td>
+              <td>{{ p.stock }}</td>
+              <td class="text-end">
+                <div class="admin-actions">
+                  <a class="pill-btn pill-primary" href="{{ url_for('admin.product_edit', product_id=p.id, page=products.page) }}">Редакт.</a>
+                  <form method="post" action="{{ url_for('admin.product_delete', product_id=p.id, page=products.page) }}" onsubmit="return confirm('Удалить товар?');">
+                    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                    <button class="pill-btn pill-danger" type="submit">Удалить</button>
+                  </form>
+                </div>
+              </td>
+            </tr>
+          {% endfor %}
+          </tbody>
+        </table>
+      </div>
+
+      {% if not products.items %}
+        <div class="text-muted mt-3">Товаров пока нет.</div>
+      {% endif %}
+
+      {% with pagination=products %}
+        {% include 'includes/_pagination.html' %}
+      {% endwith %}
+    </div>
+  </div>
+</div>
+
+<script>
+(function () {
+  const nameEl = document.getElementById("nameInput");
+  const slugEl = document.getElementById("slugInput");
+  if (!nameEl || !slugEl) return;
+
+  const map = {
+    "а":"a","б":"b","в":"v","г":"g","д":"d","е":"e","ё":"e","ж":"zh","з":"z","и":"i","й":"y",
+    "к":"k","л":"l","м":"m","н":"n","о":"o","п":"p","р":"r","с":"s","т":"t","у":"u","ф":"f",
+    "х":"h","ц":"c","ч":"ch","ш":"sh","щ":"sch","ъ":"","ы":"y","ь":"","э":"e","ю":"yu","я":"ya"
+  };
+
+  function slugify(v) {
+    return String(v || "")
+      .toLowerCase()
+      .split("")
+      .map(ch => map[ch] ?? ch)
+      .join("")
+      .replace(/[^a-z0-9\s-]/g, "")
+      .trim()
+      .replace(/\s+/g, "-")
+      .replace(/-+/g, "-")
+      .replace(/^-|-$/g, "");
+  }
+
+  nameEl.addEventListener("input", () => {
+    if (!slugEl.dataset.touched) slugEl.value = slugify(nameEl.value);
+  });
+  slugEl.addEventListener("input", () => { slugEl.dataset.touched = "1"; });
+})();
+</script>
+{% endblock %}

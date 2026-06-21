@@ -1,0 +1,114 @@
+{% extends "base.html" %}
+{% block title %}Промокоды — Админка{% endblock %}
+
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-4 flex-wrap gap-2">
+  <h1 class="section-title mb-0">Промокоды</h1>
+  <a class="btn btn-primary" href="{{ url_for('admin.promocode_create') }}">Добавить промокод</a>
+</div>
+
+<div class="surface p-3 mb-3">
+  <form method="get" class="row g-2 align-items-end">
+    <div class="col-md-5">
+      <label class="form-label text-muted mb-1">Поиск</label>
+      <input type="text" name="q" class="form-control" value="{{ q or '' }}" placeholder="Код или описание">
+    </div>
+
+    <div class="col-md-3">
+      <label class="form-label text-muted mb-1">Статус</label>
+      <select name="status" class="form-select">
+        <option value="" {% if not status %}selected{% endif %}>Все</option>
+        <option value="active" {% if status == 'active' %}selected{% endif %}>Активные</option>
+        <option value="inactive" {% if status == 'inactive' %}selected{% endif %}>Отключённые</option>
+      </select>
+    </div>
+
+    <div class="col-md-4 d-flex gap-2">
+      <button class="btn btn-primary w-100">Применить</button>
+      <a class="btn btn-outline-secondary" href="{{ url_for('admin.promocodes_list') }}">Сброс</a>
+    </div>
+  </form>
+</div>
+
+<div class="surface p-3">
+  <div class="d-flex justify-content-between align-items-center mb-3">
+    <div class="text-muted">Найдено промокодов: {{ items.total }}</div>
+    {% if items.pages > 1 %}<div class="text-muted small">Страница {{ items.page }} из {{ items.pages }}</div>{% endif %}
+  </div>
+
+  <div class="table-responsive">
+    <table class="table align-middle">
+      <thead>
+        <tr>
+          <th>Код</th>
+          <th>Скидка</th>
+          <th>Условия</th>
+          <th>Срок</th>
+          <th>Статус</th>
+          <th class="text-end">Действия</th>
+        </tr>
+      </thead>
+      <tbody>
+      {% for item in items.items %}
+        <tr>
+          <td>
+            <div class="fw-bold">{{ item.code }}</div>
+            {% if item.description %}<div class="small text-muted">{{ item.description }}</div>{% endif %}
+          </td>
+          <td>
+            <div class="fw-semibold">
+              {% if item.discount_type == 'percent' %}
+                {{ item.discount_value|money }}%
+              {% else %}
+                {{ item.discount_value|money }} ₽
+              {% endif %}
+            </div>
+            <div class="small text-muted">{{ item.discount_type_label }}</div>
+          </td>
+          <td>
+            <div class="small">От {{ item.min_order_amount|money }} ₽</div>
+            {% if item.is_limited %}
+              <div class="small text-muted">Использовано: {{ item.used_count }} / {{ item.usage_limit }}</div>
+            {% else %}
+              <div class="small text-muted">Без лимита использований</div>
+            {% endif %}
+          </td>
+          <td>
+            <div class="small">С: {{ item.starts_at.strftime('%d.%m.%Y') if item.starts_at else 'без ограничения' }}</div>
+            <div class="small">До: {{ item.ends_at.strftime('%d.%m.%Y') if item.ends_at else 'без ограничения' }}</div>
+          </td>
+          <td>
+            {% if item.is_active %}
+              <span class="status-badge status-done">Активен</span>
+            {% else %}
+              <span class="status-badge status-canceled">Отключён</span>
+            {% endif %}
+          </td>
+          <td class="text-end">
+            <div class="admin-actions">
+              <a class="pill-btn pill-secondary" href="{{ url_for('admin.promocode_edit', promo_id=item.id) }}">Изменить</a>
+              <form method="post" action="{{ url_for('admin.promocode_toggle', promo_id=item.id) }}">
+                <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                <button class="pill-btn pill-primary" type="submit">{% if item.is_active %}Отключить{% else %}Включить{% endif %}</button>
+              </form>
+              <form method="post" action="{{ url_for('admin.promocode_delete', promo_id=item.id, page=request.args.get('page') or None) }}" onsubmit="return confirm('Удалить промокод?');">
+                <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                <button class="pill-btn pill-danger" type="submit">Удалить</button>
+              </form>
+            </div>
+          </td>
+        </tr>
+      {% endfor %}
+      </tbody>
+    </table>
+  </div>
+
+  {% if not items.items %}
+    <div class="text-muted mt-3">Промокоды не найдены.</div>
+  {% endif %}
+
+  {% with pagination=items %}
+    {% include 'includes/_pagination.html' %}
+  {% endwith %}
+</div>
+{% endblock %}
